@@ -70,6 +70,7 @@
 	"devDependencies": {
 		"@astrojs/check": "^0.9.10",
 		"@biomejs/biome": "2.6.2",
+		"astro-doctor": "0.20.1",
 		"@lhci/cli": "^0.15.1",
 		"@playwright/test": "^1.59.1",
 		"@types/react": "^19.2.14",
