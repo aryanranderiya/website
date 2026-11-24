@@ -20,7 +20,7 @@ export const personSchema = {
 	givenName: 'Aryan',
 	familyName: 'Randeriya',
 	url: `${BASE}/`,
-	image: `${BASE}/og-image.jpg`,
+	image: `${BASE}/images/site/aryan-portrait.webp`,
 	description:
 		'Aryan Randeriya is a developer, designer, and builder based in Ahmedabad, India. He is the founder and CEO of The Experience Company, where he builds GAIA, an open-source personal AI assistant that proactively manages email, calendar, tasks, and workflows.',
 	jobTitle: 'Founder & CEO',
