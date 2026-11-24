@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import { ClientRouter } from 'astro:transitions';
+import { personSchema, websiteSchema } from '@/constants/schema';
 import { SEO, SITE } from '@/constants/site';
 import { slugOf } from '@/utils/content';
 import { sortProjects } from '@/utils/projects';
@@ -24,6 +25,8 @@ interface Props {
 	section?: string;
 	/** Advertise that this URL serves text/markdown when asked via Accept. */
 	markdownAlt?: boolean;
+	/** Extra nodes appended to the site-wide JSON-LD graph. */
+	jsonLd?: Record<string, unknown>[];
 }
 
 const {
@@ -38,6 +41,7 @@ const {
 	articleModified,
 	section,
 	markdownAlt = false,
+	jsonLd = [],
 } = Astro.props;
 
 const metaTitle = title ? `${title} | ${SITE.name}` : SEO.defaultTitle;
@@ -50,6 +54,13 @@ const commandKProjects = sortProjects(await getCollection('projects')).map((p) =
 	slug: slugOf(p),
 	title: p.data.title,
 }));
+
+// One graph per page: Person describes Aryan once, WebSite anchors the domain,
+// page-level nodes (Article, ProfilePage, ...) reference them by @id.
+const structuredData = {
+	'@context': 'https://schema.org',
+	'@graph': [personSchema, websiteSchema, ...jsonLd],
+};
 ---
 
 <!doctype html>
@@ -166,24 +177,8 @@ const commandKProjects = sortProjects(await getCollection('projects')).map((p) =
       defer
     ></script>
 
-    <!-- Structured Data: Person -->
-    <script is:inline type="application/ld+json" set:html={JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": SITE.name,
-      "url": SITE.url,
-      "image": `https://github.com/${SITE.github}.png`,
-      "description": SITE.description,
-      "jobTitle": "Developer & Designer",
-      "worksFor": { "@type": "Organization", "name": "GAIA" },
-      "address": { "@type": "PostalAddress", "addressLocality": SITE.location },
-      "sameAs": [
-        `https://github.com/${SITE.github}`,
-        `https://twitter.com/${SITE.twitter}`,
-        `https://linkedin.com/in/${SITE.linkedin}`,
-        `https://instagram.com/${SITE.instagram}`,
-      ],
-    })} />
+    <!-- Structured Data -->
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 
     <!-- View Transitions -->
     <ClientRouter />

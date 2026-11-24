@@ -4,6 +4,7 @@ import Giscus from '@/components/blog/Giscus.astro';
 import BackLink from '@/components/ui/BackLink.astro';
 import Lightbox from '@/components/ui/Lightbox.astro';
 import TableOfContents from '@/components/ui/TableOfContents.astro';
+import { PERSON_ID } from '@/constants/schema';
 import { SITE } from '@/constants/site';
 import { formatDate } from '@/lib/utils';
 import PageLayout from './PageLayout.astro';
@@ -42,23 +43,14 @@ const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
 const showToc = tocHeadings.length > 1 || forceToc;
 
 const canonicalURL = new URL(Astro.url.pathname, SITE.url).toString();
-const articleJsonLd = JSON.stringify({
-	'@context': 'https://schema.org',
+const articleJsonLd = {
 	'@type': 'Article',
 	headline: title,
 	description: description,
 	datePublished: date.toISOString(),
 	...(updated ? { dateModified: updated.toISOString() } : {}),
-	author: {
-		'@type': 'Person',
-		name: SITE.name,
-		url: SITE.url,
-	},
-	publisher: {
-		'@type': 'Person',
-		name: SITE.name,
-		url: SITE.url,
-	},
+	author: { '@id': PERSON_ID },
+	publisher: { '@id': PERSON_ID },
 	...(cover
 		? {
 				image: cover.startsWith('http') ? cover : new URL(cover, SITE.url).toString(),
@@ -67,10 +59,9 @@ const articleJsonLd = JSON.stringify({
 	url: canonicalURL,
 	inLanguage: 'en-US',
 	isPartOf: { '@type': 'Blog', url: `${SITE.url}/blog` },
-});
+};
 
-const breadcrumbJsonLd = JSON.stringify({
-	'@context': 'https://schema.org',
+const breadcrumbJsonLd = {
 	'@type': 'BreadcrumbList',
 	itemListElement: [
 		{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url },
@@ -82,7 +73,7 @@ const breadcrumbJsonLd = JSON.stringify({
 		},
 		{ '@type': 'ListItem', position: 3, name: title, item: canonicalURL },
 	],
-});
+};
 ---
 {/* astro-doctor-ignore-file astro/prefer-astro-image -- dynamic CMS cover path: dims unknowable at build (eager LCP loading set explicitly) */}
 
@@ -95,10 +86,8 @@ const breadcrumbJsonLd = JSON.stringify({
   articleModified={updated}
   fullWidth={true}
   section="blog"
+  jsonLd={[articleJsonLd, breadcrumbJsonLd]}
 >
-  <script is:inline type="application/ld+json" set:html={articleJsonLd} />
-  <script is:inline type="application/ld+json" set:html={breadcrumbJsonLd} />
-
   <script is:inline>
     // astro:page-load (not DOMContentLoaded): this inline script re-runs on
     // every ClientRouter navigation, and DOMContentLoaded never refires.

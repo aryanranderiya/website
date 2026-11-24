@@ -1,16 +1,28 @@
 ---
 import ButtonLink from '@/components/ui/ButtonLink';
+import { profilePageSchema } from '@/constants/schema';
+import { SITE } from '@/constants/site';
 import PageLayout from '@/layouts/PageLayout.astro';
 
 // Rendered per request so middleware can serve this page's markdown mirror to
 // agents (see src/middleware.ts).
 export const prerender = false;
+
+const profileUrl = new URL(Astro.url.pathname, SITE.url).toString();
 ---
 
 <PageLayout
   title="About"
   description="Aryan Randeriya is a developer, designer, and builder interested in hardware, robotics, and human-computer interaction."
   markdownAlt
+  jsonLd={[
+    profilePageSchema({
+      url: profileUrl,
+      name: 'About Aryan Randeriya',
+      description:
+        'Aryan Randeriya is a developer, designer, and builder based in Ahmedabad, India. He is the founder and CEO of The Experience Company, where he builds GAIA, an open-source personal AI assistant.',
+    }),
+  ]}
 >
   <div class="max-w-lg">
     <h1 class="text-heading-1 mb-4 animate-fade-in stagger-1">About</h1>

@@ -20,6 +20,8 @@ interface Props {
 	section?: string;
 	/** Advertise that this URL serves text/markdown when asked via Accept. */
 	markdownAlt?: boolean;
+	/** Extra nodes appended to the site-wide JSON-LD graph. */
+	jsonLd?: Record<string, unknown>[];
 }
 
 const {

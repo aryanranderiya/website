@@ -6,6 +6,7 @@ import ProjectCTAs from '@/components/projects/ProjectCTAs';
 import BackLink from '@/components/ui/BackLink.astro';
 import Lightbox from '@/components/ui/Lightbox.astro';
 import PostNav from '@/components/ui/PostNav.astro';
+import { PERSON_ID } from '@/constants/schema';
 import { SITE } from '@/constants/site';
 import PageLayout from '@/layouts/PageLayout.astro';
 import { slugOf } from '@/utils/content';
@@ -48,8 +49,7 @@ const formattedDate = new Date(p.date).toLocaleDateString('en-US', {
 const allImages = normalizeImages(p.images);
 const canonicalURL = new URL(Astro.url.pathname, SITE.url).toString();
 
-const breadcrumbJsonLd = JSON.stringify({
-	'@context': 'https://schema.org',
+const breadcrumbJsonLd = {
 	'@type': 'BreadcrumbList',
 	itemListElement: [
 		{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url },
@@ -61,20 +61,15 @@ const breadcrumbJsonLd = JSON.stringify({
 		},
 		{ '@type': 'ListItem', position: 3, name: p.title, item: canonicalURL },
 	],
-});
+};
 
-const projectJsonLd = JSON.stringify({
-	'@context': 'https://schema.org',
+const projectJsonLd = {
 	'@type': 'SoftwareApplication',
 	name: p.title,
 	description: p.description,
 	url: p.url ?? canonicalURL,
 	dateCreated: new Date(p.date).toISOString(),
-	author: {
-		'@type': 'Person',
-		name: SITE.name,
-		url: SITE.url,
-	},
+	author: { '@id': PERSON_ID },
 	...(p.tech && p.tech.length > 0 ? { keywords: p.tech.join(', ') } : {}),
 	...(allImages[0]
 		? {
@@ -83,7 +78,7 @@ const projectJsonLd = JSON.stringify({
 					: new URL(allImages[0].src, SITE.url).toString(),
 			}
 		: {}),
-});
+};
 
 const heroImage = p.coverImage || allImages[0]?.src;
 const galleryImages = allImages;
@@ -91,10 +86,7 @@ const videoAspect = p.videoAspectRatio ?? '16 / 9';
 ---
 {/* astro-doctor-ignore-file astro/prefer-astro-image -- dynamic CMS gallery dims unknown at build; lazy present */}
 
-<PageLayout title={p.title} description={p.description} ogImage={heroImage}>
-  <script is:inline type="application/ld+json" set:html={breadcrumbJsonLd} />
-  <script is:inline type="application/ld+json" set:html={projectJsonLd} />
-
+<PageLayout title={p.title} description={p.description} ogImage={heroImage} jsonLd={[breadcrumbJsonLd, projectJsonLd]}>
   <!-- Back nav -->
   <BackLink href="/projects" label="Back to Projects" class="mb-8" />
 
