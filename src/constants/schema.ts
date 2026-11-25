@@ -1,4 +1,4 @@
-import { certifications, education } from '@/data/experience';
+import { education } from '@/data/experience';
 import { SITE } from './site';
 
 const BASE = SITE.url.replace(/\/$/, '');
@@ -35,17 +35,6 @@ export const personSchema = {
 	alumniOf: education.map((school) => ({
 		'@type': 'CollegeOrUniversity',
 		name: school.institution,
-	})),
-	hasCredential: certifications.map((credential) => ({
-		'@type': 'EducationalOccupationalCredential',
-		name: credential.name,
-		credentialCategory: 'certificate',
-		url: credential.url,
-		recognizedBy: {
-			'@type': 'CollegeOrUniversity',
-			name: 'Harvard University',
-			url: 'https://cs50.harvard.edu/x/',
-		},
 	})),
 	knowsAbout: [
 		'Artificial intelligence',
