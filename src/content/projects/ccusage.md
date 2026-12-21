@@ -25,3 +25,23 @@ This is a fork of [ccusage](https://github.com/ccusage/ccusage). Upstream alread
 - **Counting guarantees**: single-count from authoritative ledgers, message-identity dedupes, all cross-checked against independent tallies of the raw logs.
 
 Verified locally against real usage data (Claude, Grok and OpenCode sources all parse; `daily` renders identically where the data overlaps). The fork keeps upstream's Rust core, so changes go through `cargo` as well as the TypeScript surface.
+
+## Before / after (same machine)
+
+```text
+$ ccusage sync
+Unknown command 'sync'
+Run 'ccusage --help' for usage.
+```
+
+```text
+$ ccusage sync --repo <you>/ccusage-sync   # fork only: parse → push → pull → merged report
+$ ccusage fx daily                         # fork only: Vercel ledger agent
+$ ccusage prime daily                      # fork only: prime-agent sessions
+```
+
+The fork's full internals are documented in its `FORK.md`.
+
+## Stack
+
+TypeScript + Rust core (JSONL/SQLite parsing), pnpm monorepo, Nix distribution.
