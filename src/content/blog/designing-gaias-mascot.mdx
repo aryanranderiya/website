@@ -9,6 +9,7 @@ draft: false
 featured: false
 ---
 
+import Video from '@/components/blog/mdx/Video.astro';
 import MascotEmbed from '@/components/experiments/mascot/MascotEmbed';
 
 so [gaia](https://heygaia.io) has a face now.
@@ -102,7 +103,16 @@ these were great but monotonous, the same drawing in different colours. so i ask
   <figcaption>inspo for the elements and the little bodies.</figcaption>
 </figure>
 
-and this is what came back.
+the first go had the bodies, but it was still flat.
+
+<figure>
+  <div style="position:relative;height:700px;overflow:hidden;border-radius:10px">
+    <iframe src="/images/blog/designing-gaias-mascot/family.html" title="the first characters with bodies, eight elements, the planets, the sun and the moon, drawn in flat colours" loading="lazy" style="position:absolute;top:0;left:0;width:200%;height:200%;border:0;transform:scale(0.5);transform-origin:0 0"></iframe>
+  </div>
+  <figcaption>rejected. the button hides the bodies. <a href="/images/blog/designing-gaias-mascot/family.html" target="_blank" rel="noopener noreferrer">open it full size</a>.</figcaption>
+</figure>
+
+then this is what came back.
 
 <figure>
   <div style="position:relative;height:700px;overflow:hidden;border-radius:10px">
@@ -254,6 +264,11 @@ the first proper animations tried way too hard. the ball was squishing and stret
 
 > dont do the weird blob squishiness ew ew ew it looks fucking disgusting. this isnt something openai or notion would design
 
+<figure>
+  <img src="/images/blog/designing-gaias-mascot/squishy.webp" alt="fifteen frames of the blue ball squashing, stretching and bulging out at the sides" />
+  <figcaption>rejected. the ball going splat.</figcaption>
+</figure>
+
 > animating it doesnt mean you must force it
 
 so now the ball never squishes. it's a solid ball, and the eyes do most of the acting. when it's thinking it just looks up, holds it, and glances the other way.
@@ -267,6 +282,11 @@ so now the ball never squishes. it's a solid ball, and the eyes do most of the a
 
 i also asked for computer eyes, with pixelated versions of all the emotions. it has a screen for a face, so of course it should have pixel eyes.
 
+<figure>
+  <img src="/images/blog/designing-gaias-mascot/pixel-eyes.webp" alt="a grid of 41 gaia states, all with eyes made of small glowing pixels" />
+  <figcaption>every state in pixel eyes.</figcaption>
+</figure>
+
 when it first followed my cursor only the eyes moved, and it looked flat. i wanted the whole orb to move in 3d space. now it turns like an actual ball, and if you click it fast enough it spins in a random direction. if it's wearing a hat, the hat hops off and lands back on its head.
 
 ## the hands
@@ -278,7 +298,19 @@ then i looked at the accessories properly. the santa hat was broken and most of 
   <figcaption>rejected in the end.</figcaption>
 </figure>
 
-we went all in on this. every prop got redrawn so it could be held. then the hands got redone because the gradients were overkill. then they got redone again because the shape felt weird.
+we went all in on this. every prop got redrawn so it could be held. then the hands got redone because the gradients were overkill.
+
+<figure>
+  <img src="/images/blog/designing-gaias-mascot/hands-paddles.webp" alt="ten gaias in different hats, each with two flat blue paddles for hands" />
+  <figcaption>rejected. great hats, but the hands are paddles.</figcaption>
+</figure>
+
+then they got redone again because the shape felt weird.
+
+<figure>
+  <img src="/images/blog/designing-gaias-mascot/hands-arms.webp" alt="four versions of curved blue arms, resting, holding a letter and up in the air" />
+  <figcaption>rejected. four more tries at the arms.</figcaption>
+</figure>
 
 > nvm leave the hands remove them completely
 
@@ -321,7 +353,14 @@ then the rest of the branding had to catch up with the ball. for the app icon we
   <figcaption>the first four app icons.</figcaption>
 </figure>
 
-i asked for more, and got 44. the one i liked was the one with its head tilted.
+i asked for more, and got 44. here are the other 40.
+
+<figure>
+  <img src="/images/blog/designing-gaias-mascot/app-icon-forty.webp" alt="forty app icons, with different expressions, colours, crops, hats and skins" />
+  <figcaption>expressions, colours, bolder ideas, dressed up, and the skins.</figcaption>
+</figure>
+
+the one i liked was the one with its head tilted.
 
 <figure>
   <img src="/images/blog/designing-gaias-mascot/app-icon-tilt.webp" alt="the tilted app icon, gaia's face zoomed in and tilted to one side" />
@@ -380,6 +419,56 @@ there's also a tiny one colour version, just the silhouette of the face, for the
   <figcaption>the last one is the size it is in the sidebar.</figcaption>
 </figure>
 
+## the share images
+
+we also needed a picture for when someone shares a link to gaia, and a header for x. these were the first eight.
+
+<figure>
+  <img src="/images/blog/designing-gaias-mascot/share-home.webp" alt="eight share images, like a face filling the frame, the word done with gaia as the o, and gaia in a flamingo float" />
+  <figcaption>the first eight.</figcaption>
+</figure>
+
+i wanted a mix of the one with all the tools and the one with everyone in it, so we did eight of those. this is the board where we shrunk them down to check they still work when they're tiny.
+
+<figure>
+  <img src="/images/blog/designing-gaias-mascot/share-small-size-check.webp" alt="eight small share images crowded with gaias in different colours and app icons" />
+  <figcaption>the small size check.</figcaption>
+</figure>
+
+> way too crowded, it should be nicely separated and spacedout
+
+so there's a version with more space, and proper macos icons.
+
+<figure>
+  <img src="/images/blog/designing-gaias-mascot/share-spaced-out.webp" alt="the words all your tools, one assistant, with small gaias and app icons spaced out around them" />
+  <figcaption>the spaced out one.</figcaption>
+</figure>
+
+and these were the first eight x headers.
+
+<figure>
+  <img src="/images/blog/designing-gaias-mascot/share-x-headers.webp" alt="eight x headers, including a crowd of gaias, a chat bubble saying already did, and gaia covered in sticky notes" />
+  <figcaption>the x headers.</figcaption>
+</figure>
+
+every page on the site can get its own too. the privacy policy wears a disguise, and a dead link makes it dizzy.
+
+<figure>
+  <img src="/images/blog/designing-gaias-mascot/share-templates.webp" alt="sixteen page share images, like release notes with a traffic cone, pricing with dollar eyes and students with a grad cap" />
+  <figcaption>some of the page ones.</figcaption>
+</figure>
+
+i still haven't picked the final ones.
+
+## that's it
+
 so that's the branding. one face, and everyone gets their own version of it.
 
 if you want one, go sign up: [heygaia.io](https://heygaia.io). put a traffic cone on it.
+
+and here's the video we made for it.
+
+<Video
+  src="/images/blog/designing-gaias-mascot/customise-your-gaia.mp4"
+  controls
+/>
