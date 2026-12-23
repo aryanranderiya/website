@@ -161,6 +161,9 @@ export async function createMascotPlayer(canvas: HTMLCanvasElement): Promise<Mas
 			if (game && game.turn !== gameTurn) {
 				gameTurn = game.turn;
 				setText(settings, 'play', game.kind);
+			} else if (!game && gameTurn !== 0) {
+				gameTurn = 0;
+				setText(settings, 'play', '');
 			}
 			const giving = held ? `${held.turn} ${held.how} ${held.src}` : '';
 			if (giving === given) return;

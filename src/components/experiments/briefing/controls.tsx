@@ -1,7 +1,7 @@
 'use client';
 
 import { Cancel01Icon, ChevronDown, HugeiconsIcon, PlusSignIcon } from '@icons';
-import type { ReactNode } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 import type { AxisOption, Row } from './types';
 
@@ -141,21 +141,16 @@ export function Switch({
 
 export function IconButton({
 	label,
-	onClick,
 	className,
 	children,
-}: {
-	label: string;
-	onClick: () => void;
-	className?: string;
-	children: ReactNode;
-}) {
+	...props
+}: ComponentProps<'button'> & { label: string }) {
 	return (
 		<button
+			{...props}
 			type="button"
 			aria-label={label}
 			title={label}
-			onClick={onClick}
 			className={cn(
 				'flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-lg text-[var(--text-ghost)] transition-colors hover:bg-[var(--muted-bg)] hover:text-[var(--foreground)]',
 				className

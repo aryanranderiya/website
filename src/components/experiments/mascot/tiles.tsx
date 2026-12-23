@@ -1,6 +1,6 @@
 'use client';
 
-import type { ReactNode } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import { HoverTooltip } from '@/components/ui/hover-tooltip';
 import { cn } from '@/lib/utils';
 
@@ -42,11 +42,12 @@ export function Tiles({ label, children }: { label: string; children: ReactNode 
 	);
 }
 
-export function StageButton({ onClick, children }: { onClick: () => void; children: ReactNode }) {
+/** Takes every button prop, so it can also open a dialog. */
+export function StageButton({ children, ...props }: ComponentProps<'button'>) {
 	return (
 		<button
+			{...props}
 			type="button"
-			onClick={onClick}
 			className="flex h-8 cursor-pointer items-center gap-1.5 rounded-lg px-2.5 text-[13px] text-[var(--text-secondary)] transition-colors hover:bg-[var(--muted-bg-strong)] hover:text-[var(--foreground)]"
 		>
 			{children}

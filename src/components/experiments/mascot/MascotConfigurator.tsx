@@ -22,6 +22,7 @@ import {
 } from './activity';
 import { NAME_BADGE } from './badgeName';
 import { accessoriesIn, accessoryThumb, skinThumb } from './composeLook';
+import { EasterEggs, type EggId } from './EasterEggs';
 import type { MascotExtras } from './extras';
 import { type AccessorySlot, MASCOT_SKINS } from './lookCatalog';
 import { MascotStage } from './MascotStage';
@@ -71,7 +72,8 @@ export default function MascotConfigurator() {
 	const [theme, setTheme] = useState<string | null>('gaia');
 	const [extras, setExtras] = useState<MascotExtras>({});
 	const extend = (patch: Partial<MascotExtras>) => {
-		setExtras((now) => ({ ...now, ...patch }));
+		// Whatever comes next ends the game it was playing.
+		setExtras((now) => ({ ...now, game: undefined, ...patch }));
 		// A prop of its own would be in the way.
 		if (patch.held || patch.sign || patch.face || patch.game) setActivity(IDLE);
 	};
@@ -92,7 +94,18 @@ export default function MascotConfigurator() {
 		setTheme('gaia');
 		setExtras({});
 	};
-	useSecretCode(() => change({ gag: 'silly-disguise', eyewear: undefined }));
+	const disguise = () => change({ gag: 'silly-disguise', eyewear: undefined });
+	useSecretCode(disguise);
+	/** Set the stage for an easter egg; a game or a disguise starts at once. */
+	const tryEgg = (egg: EggId) => {
+		act(egg === 'asleep' ? { state: 'asleep' } : IDLE);
+		if (egg === 'hat') change({ headwear: 'santa', gag: undefined });
+		if (egg === 'disguise') disguise();
+		if (egg === 'game') {
+			drops.current -= 1;
+			extend({ game: { kind: 'snake', turn: drops.current } });
+		}
+	};
 	const toggle = (slot: AccessorySlot, id: string) =>
 		change({ [slot]: look[slot] === id ? undefined : id });
 	const skin = MASCOT_SKINS[look.skin];
@@ -126,6 +139,9 @@ export default function MascotConfigurator() {
 						});
 					}}
 				>
+					<div className="absolute top-3 left-3 z-10">
+						<EasterEggs onTry={tryEgg} />
+					</div>
 					<div className="absolute top-3 right-3 flex">
 						<StageButton
 							onClick={() => {
