@@ -1,7 +1,7 @@
 'use client';
 
 import { HugeiconsIcon, ShuffleIcon } from '@icons';
-import { useState } from 'react';
+import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
 import {
 	cardClass,
@@ -12,9 +12,17 @@ import {
 	Swatches,
 	TextOptions,
 } from '../briefing/controls';
-import { MASCOT_SKIES, MASCOT_STATES, type MascotActivity } from './activity';
+import {
+	ACTION_GROUPS,
+	actionThumb,
+	activityOf,
+	inWords,
+	MASCOT_SKIES,
+	type MascotActivity,
+} from './activity';
 import { NAME_BADGE } from './badgeName';
 import { accessoriesIn, accessoryThumb, skinThumb } from './composeLook';
+import type { MascotExtras } from './extras';
 import { type AccessorySlot, MASCOT_SKINS } from './lookCatalog';
 import { MascotStage } from './MascotStage';
 import {
@@ -26,26 +34,34 @@ import {
 	type MascotLook,
 	SKIN_GROUPS,
 } from './mascot';
+import { PlayControls, pictureOf } from './PlayControls';
 import { surpriseLook } from './surpriseLook';
 import { THEMES, themeIcon, wearTheme } from './themes';
 import { StageButton, Tile, Tiles } from './tiles';
+import { ROOM } from './useThrow';
 
 const BALL_PX = 270;
 const IDLE: MascotActivity = { state: 'idle' };
 /** The eye colour that follows the skin. */
 const OWN_COLOUR = 'own';
 
-/** "needsYou" as people write it. */
-const inWords = (state: string) => state.replace(/[A-Z]/g, (c) => ` ${c.toLowerCase()}`);
 const asOption = (id: string) => ({ id, label: inWords(id) });
 
-/** What a state needs to act with: today's date on the calendar, a sky for the weather. */
-function activityOf(state: MascotActivity['state'], sky?: MascotActivity['sky']): MascotActivity {
-	if (state === 'weather') return { state, sky: sky ?? 'sunny' };
-	if (state !== 'scheduling') return { state };
-	const today = new Date();
-	const month = today.toLocaleString('en', { month: 'short' }).toUpperCase();
-	return { state, date: { day: today.getDate(), month } };
+const SECRET =
+	'ArrowUp ArrowUp ArrowDown ArrowDown ArrowLeft ArrowRight ArrowLeft ArrowRight b a'.split(' ');
+
+/** The old cheat code, typed anywhere on the page. */
+function useSecretCode(onCode: () => void) {
+	const run = useEffectEvent(onCode);
+	useEffect(() => {
+		let typed: string[] = [];
+		const onKey = (event: KeyboardEvent) => {
+			typed = [...typed, event.key].slice(-SECRET.length);
+			if (typed.join(' ').toLowerCase() === SECRET.join(' ').toLowerCase()) run();
+		};
+		window.addEventListener('keydown', onKey);
+		return () => window.removeEventListener('keydown', onKey);
+	}, []);
 }
 
 /** GAIA's own animation, in any skin, with anything on, doing anything it can do. */
@@ -53,6 +69,18 @@ export default function MascotConfigurator() {
 	const [look, setLook] = useState<MascotLook>(DEFAULT_MASCOT);
 	const [activity, setActivity] = useState(IDLE);
 	const [theme, setTheme] = useState<string | null>('gaia');
+	const [extras, setExtras] = useState<MascotExtras>({});
+	const extend = (patch: Partial<MascotExtras>) => {
+		setExtras((now) => ({ ...now, ...patch }));
+		// A prop of its own would be in the way.
+		if (patch.held || patch.sign || patch.face || patch.game) setActivity(IDLE);
+	};
+	/** An action starts with empty hands. */
+	const act = (next: MascotActivity) => {
+		setActivity(next);
+		setExtras((now) => ({ energy: now.energy, mood: now.mood }));
+	};
+	const drops = useRef(0);
 	/** A change by hand is no longer the theme it started from. */
 	const change = (patch: Partial<MascotLook>) => {
 		setLook((now) => ({ ...now, ...patch }));
@@ -62,7 +90,9 @@ export default function MascotConfigurator() {
 		setLook(DEFAULT_MASCOT);
 		setActivity(IDLE);
 		setTheme('gaia');
+		setExtras({});
 	};
+	useSecretCode(() => change({ gag: 'silly-disguise', eyewear: undefined }));
 	const toggle = (slot: AccessorySlot, id: string) =>
 		change({ [slot]: look[slot] === id ? undefined : id });
 	const skin = MASCOT_SKINS[look.skin];
@@ -70,11 +100,31 @@ export default function MascotConfigurator() {
 	return (
 		<div className="grid items-start gap-10 md:grid-cols-[minmax(0,1fr)_320px]">
 			<div className="flex min-w-0 flex-col gap-5 md:sticky md:top-8">
+				{/* biome-ignore lint/a11y/noStaticElementInteractions: dropping a file is an extra; the sidebar has a button for it */}
 				<div
+					{...{ [ROOM]: '' }}
 					className={cn(
 						cardClass,
 						'relative isolate flex h-[520px] justify-center overflow-hidden pt-[170px]'
 					)}
+					onDragOver={(event) => {
+						event.preventDefault();
+						// The browser sends no pointer moves during a drag.
+						window.dispatchEvent(
+							new PointerEvent('pointermove', { clientX: event.clientX, clientY: event.clientY })
+						);
+						if (extras.mood !== 'hopeful') extend({ mood: 'hopeful' });
+					}}
+					onDragLeave={() => extend({ mood: undefined })}
+					onDrop={(event) => {
+						event.preventDefault();
+						const file = event.dataTransfer.files[0];
+						drops.current -= 1;
+						extend({
+							mood: undefined,
+							held: file && { src: pictureOf(file), how: 'drop', turn: drops.current },
+						});
+					}}
 				>
 					<div className="absolute top-3 right-3 flex">
 						<StageButton
@@ -88,32 +138,11 @@ export default function MascotConfigurator() {
 						</StageButton>
 						<StageButton onClick={reset}>Reset</StageButton>
 					</div>
-					<MascotStage look={look} activity={activity} size={BALL_PX} />
+					<MascotStage look={look} activity={activity} size={BALL_PX} extras={extras} canThrow />
 				</div>
-				<TextOptions
-					label="What GAIA is doing"
-					options={MASCOT_STATES.map(asOption)}
-					value={activity.state}
-					onChange={(id) => {
-						const state = MASCOT_STATES.find((s) => s === id);
-						if (state) setActivity(activityOf(state));
-					}}
-				/>
-				{activity.state === 'weather' && (
-					<TextOptions
-						label="Weather"
-						options={MASCOT_SKIES.map(asOption)}
-						value={activity.sky ?? 'sunny'}
-						onChange={(id) =>
-							setActivity(
-								activityOf(
-									'weather',
-									MASCOT_SKIES.find((s) => s === id)
-								)
-							)
-						}
-					/>
-				)}
+				<p className="text-center text-[13px] text-[var(--text-ghost)]">
+					Throw it, stroke it, spin it, or drop a file on it.
+				</p>
 			</div>
 
 			<aside className="flex min-w-0 flex-col gap-2">
@@ -135,6 +164,49 @@ export default function MascotConfigurator() {
 						))}
 					</Tiles>
 				</div>
+
+				<GroupLabel>Actions</GroupLabel>
+				<div className={cardClass}>
+					{ACTION_GROUPS.map(({ label, states }, i) => (
+						<Section
+							key={label}
+							title={label}
+							hint={states.includes(activity.state) ? inWords(activity.state) : undefined}
+							open={i === 0}
+						>
+							<Tiles label={label}>
+								{states.map((state) => (
+									<Tile
+										key={state}
+										label={inWords(state)}
+										src={actionThumb(state)}
+										isOn={activity.state === state}
+										onClick={() => act(activity.state === state ? IDLE : activityOf(state))}
+									/>
+								))}
+							</Tiles>
+							{states.includes('weather') && activity.state === 'weather' && (
+								<div className="pt-3">
+									<TextOptions
+										label="Weather"
+										options={MASCOT_SKIES.map(asOption)}
+										value={activity.sky ?? 'sunny'}
+										onChange={(id) =>
+											setActivity(
+												activityOf(
+													'weather',
+													MASCOT_SKIES.find((s) => s === id)
+												)
+											)
+										}
+									/>
+								</div>
+							)}
+						</Section>
+					))}
+				</div>
+
+				<PlayControls extras={extras} onChange={extend} />
 
 				<GroupLabel>Face</GroupLabel>
 				<div className={cn(cardClass, 'flex flex-col gap-2 px-4 py-3')}>

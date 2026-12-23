@@ -1,5 +1,6 @@
 import { type RefObject, useEffect, useState } from 'react';
 import type { MascotActivity } from './activity';
+import type { MascotExtras } from './extras';
 import type { MascotLook } from './mascot';
 import { createMascotPlayer, type MascotPlayer } from './player';
 import { followPointer } from './pointer';
@@ -27,12 +28,15 @@ function runWhileVisible(player: MascotPlayer, canvas: HTMLCanvasElement) {
 	return () => observer.disconnect();
 }
 
-/** Bring the canvas's GAIA to life; false until it is dressed and can be shown. */
+const NOTHING: MascotExtras = {};
+
+/** Bring the canvas's GAIA to life; not ready until it is dressed and can be shown. */
 export function useMascotPlayer(
 	canvasRef: RefObject<HTMLCanvasElement | null>,
 	look: MascotLook,
-	activity: MascotActivity
-): boolean {
+	activity: MascotActivity,
+	extras: MascotExtras = NOTHING
+): { isReady: boolean; player: MascotPlayer | null } {
 	const [player, setPlayer] = useState<MascotPlayer | null>(null);
 	const [isReady, setIsReady] = useState(false);
 
@@ -77,5 +81,7 @@ export function useMascotPlayer(
 		});
 	}, [player, state, sky, day, month]);
 
-	return isReady;
+	useEffect(() => player?.setExtras(extras), [player, extras]);
+
+	return { isReady, player };
 }

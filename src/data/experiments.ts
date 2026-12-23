@@ -26,7 +26,7 @@ export const experiments: Experiment[] = [
 	{
 		slug: 'mascot',
 		title: "GAIA's Mascot",
-		description: 'Every skin, hat and mood of GAIA, live. Click it and it spins.',
+		description: 'Every skin, hat, mood and action of GAIA, live. Throw it around.',
 		bio: 'The same Rive animation that runs inside GAIA, with all of its skins, accessories and states to play with.',
 		date: '2026-12-23',
 		wide: true,
