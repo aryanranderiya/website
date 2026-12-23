@@ -5,6 +5,7 @@ import '@/components/experiments/gaia-ui/wordmark-font.css';
 import BriefingThumbnail from '@/components/experiments/briefing/BriefingThumbnail';
 import HoloCardIsland from '@/components/experiments/HoloCardIsland';
 import { DEMO_CARD } from '@/components/experiments/holo-card/demo';
+import MascotCard from '@/components/experiments/mascot/MascotCard';
 import StampCarousel from '@/components/experiments/stamps/StampCarousel';
 import { experiments } from '@/data/experiments';
 import PageLayout from '@/layouts/PageLayout.astro';
@@ -28,21 +29,16 @@ const ordered = experiments.toSorted((a, b) => Number(WIDE.has(a.slug)) - Number
     {
       ordered.map((exp, i) =>
         exp.slug === "mascot" ? (
-          <a
-            href={`/experiments/${exp.slug}`}
-            class="group flex h-[455px] cursor-pointer items-center justify-center overflow-hidden rounded-2xl bg-[var(--muted-bg)] animate-fade-in"
+          <div
+            class="group relative flex h-[455px] items-center justify-center overflow-hidden rounded-2xl bg-[var(--muted-bg)] animate-fade-in"
             style={`animation-delay:${0.15 + i * 0.07}s`}
-            aria-label={exp.title}
           >
-            {/* static preview - the live one loads the whole animation */}
-            <img
-              src="/images/experiments/mascot/still.webp"
-              alt=""
-              width="920"
-              height="1009"
-              class="w-[430px] max-w-none -translate-y-6 transition-transform duration-300 ease-out group-hover:scale-[1.04]"
-            />
-          </a>
+            {/* live preview - GAIA follows the pointer and spins when poked; the rest of the card opens the detail */}
+            <a href={`/experiments/${exp.slug}`} class="absolute inset-0" aria-label={exp.title} />
+            <div class="relative transition-transform duration-300 ease-out group-hover:scale-[1.04]">
+              <MascotCard client:visible />
+            </div>
+          </div>
         ) : exp.slug === "briefing" ? (
           <a
             href={`/experiments/${exp.slug}`}

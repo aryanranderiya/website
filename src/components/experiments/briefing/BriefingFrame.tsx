@@ -98,6 +98,7 @@ export function BriefingFrame({
 					ref={frameRef}
 					src={`${manifest.base}/frame.html`}
 					title="Briefing preview"
+					loading="lazy"
 					// scripts only: the templates are JS; no same-origin, so the frame talks by message
 					sandbox="allow-scripts"
 					onLoad={(event) => send(event.currentTarget, { type: 'hello' })}

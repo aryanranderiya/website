@@ -4,7 +4,7 @@ import { ChevronDown, HugeiconsIcon, Search01Icon, ShuffleIcon } from '@icons';
 import { Command } from 'cmdk';
 import { AnimatePresence, LazyMotion } from 'motion/react';
 import * as m from 'motion/react-m';
-import { useEffect, useReducer, useState } from 'react';
+import { useEffect, useReducer, useRef, useState } from 'react';
 import { flatIconButton, flatSurface } from '@/components/ui/flat-button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { STAMP_CITIES, type StampCity, stampImage } from '@/data/stamps';
@@ -15,7 +15,7 @@ const loadFeatures = () => import('@/lib/motion-features').then((mod) => mod.def
 const ROTATE_MS = 3500;
 /** ~2x the pile's width. */
 const FULL_PX = 640;
-/** Shown instantly while the full art loads; all of them are fetched up front. */
+/** Shown instantly while the full art loads. */
 const PREVIEW_PX = 120;
 const PRELOAD_AHEAD = 2;
 /** Stamps kept on the pile; the oldest fades out from the bottom. */
@@ -182,12 +182,25 @@ export default function StampCarousel({ controls = true }: { controls?: boolean 
 	const { order } = pile;
 	const top = topOf(pile).city;
 
+	const pileRef = useRef<HTMLButtonElement>(null);
+	const [isSeen, setIsSeen] = useState(false);
+
 	useEffect(() => {
-		for (const city of STAMP_CITIES) preload(stampImage(city, PREVIEW_PX));
+		if (!pileRef.current) return;
+		const observer = new IntersectionObserver(([entry]) => setIsSeen(entry.isIntersecting));
+		observer.observe(pileRef.current);
+		return () => observer.disconnect();
 	}, []);
+
+	// With the controls any city can be next; without them only the ones ahead can.
+	useEffect(() => {
+		if (!controls) return;
+		for (const city of STAMP_CITIES) preload(stampImage(city, PREVIEW_PX));
+	}, [controls]);
 
 	// Re-armed after every deal, so a manual pick gets the full interval before the next.
 	useEffect(() => {
+		if (!isSeen) return;
 		for (let i = 1; i <= PRELOAD_AHEAD; i++) {
 			preload(stampImage(pile.order[(pile.cursor + i) % pile.order.length], FULL_PX));
 		}
@@ -196,7 +209,7 @@ export default function StampCarousel({ controls = true }: { controls?: boolean 
 			ROTATE_MS
 		);
 		return () => window.clearTimeout(timer);
-	}, [pile]);
+	}, [pile, isSeen]);
 
 	return (
 		<LazyMotion features={loadFeatures}>
@@ -233,6 +246,7 @@ export default function StampCarousel({ controls = true }: { controls?: boolean 
 					</div>
 				)}
 				<button
+					ref={pileRef}
 					type="button"
 					onClick={() => dispatch({ type: 'next', at: landing(topOf(pile).at) })}
 					aria-label={`${top.name} stamp, deal the next one`}

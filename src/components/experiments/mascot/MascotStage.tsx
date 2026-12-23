@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef } from 'react';
+import { type ReactNode, useRef } from 'react';
 import { cn } from '@/lib/utils';
 import type { MascotActivity } from './activity';
 import { figureBox } from './figure';
@@ -12,11 +12,14 @@ export function MascotStage({
 	look,
 	activity,
 	size,
+	placeholder,
 }: {
 	look: MascotLook;
 	activity: MascotActivity;
 	/** The ball's width in pixels; hats and props reach past it. */
 	size: number;
+	/** Shown in its place until it is ready. */
+	placeholder?: ReactNode;
 }) {
 	const canvasRef = useRef<HTMLCanvasElement>(null);
 	const isReady = useMascotPlayer(canvasRef, look, activity);
@@ -28,6 +31,7 @@ export function MascotStage({
 	return (
 		// biome-ignore lint/style/noInlineStyles: sized by the caller
 		<div className="relative shrink-0 select-none" style={{ width: size, height: size }}>
+			{!isReady && placeholder}
 			<canvas
 				ref={canvasRef}
 				aria-hidden
