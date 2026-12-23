@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GAIA in action</title>
+<style>body{margin:0;background:#111;color:#f4f4f5;font:500 15px/1.45 Inter,system-ui,sans-serif}main{max-width:1160px;margin:auto;padding:24px}h2{font-size:18px;font-weight:600;margin:34px 0 12px}svg{display:block;flex:none;overflow:visible}
+.sz{display:flex;align-items:flex-end;gap:34px;flex-wrap:wrap}.sz div{text-align:center;color:#a1a1aa}.sz svg,.sz img{margin:0 auto 8px;display:block}
+.chat{background:#1a1a1a;border-radius:20px;padding:22px 24px;display:grid;gap:20px}.row{display:flex;align-items:center;gap:14px;font-size:14px;min-height:30px}.row em{font-style:normal;color:#a1a1aa;width:150px}.sh{background:linear-gradient(90deg,#ffffff70 20%,#fff 50%,#ffffff70 80%) 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:s 2s linear infinite}@keyframes s{from{background-position:200% 0}to{background-position:0 0}}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:12px}.c{background:#1a1a1a;border-radius:18px;padding:16px;display:flex;gap:16px;align-items:center}.c b{display:flex;align-items:center;gap:10px;font-weight:600}.c p{margin:3px 0 0;color:#a1a1aa;font-size:13.5px}@media(prefers-reduced-motion:reduce){.sh{animation:none}}</style></head><body><main>
+<h2>Simplified, at real sizes</h2><div class="sz" id="sz"></div>
+<h2>In the chat</h2><div class="chat"><div class="row"><em>Today's size, 20px</em><span id="a"></span><span class="sh" id="ta"></span></div><div class="row"><em>What I'd use, 28px</em><span id="b"></span><span class="sh" id="tb"></span></div></div>
+<h2>Every action</h2><div class="g" id="g"></div></main><script>
+const S=Math.sin,C=Math.cos,A=Math.abs,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ez=x=>{x=cl(x);return x*x*(3-2*x)};
+const N={sx:1,sy:1,tilt:-8,T:-1.15,Ts:0,Tc:0,B:1.15,Bs:0,Bc:0,hl:1,gx:0,gy:0,rot:0,dx:0,dy:0,qx:1,qy:1,split:0,hue:0},KEYS=Object.keys(N);
+const HAPPY={B:-.6,Bc:.95,hl:0},SHUT={T:.75,Tc:-1,hl:0};
+// each action: seconds in, pose out
+const ACT={
+Thinking:[t=>{const a=t*3.4;return{gx:C(a)*20,gy:S(a)*15-4,rot:C(a)*5}},'Eyes circle slowly','Default, planning, choosing tools'],
+Searching:[t=>{const s=S(t*3);return{gx:s*27,rot:s*7,L:{sx:1+.3*cl(-s),sy:1+.3*cl(-s)},R:{sx:1+.3*cl(s),sy:1+.3*cl(s)}}},'Sweeps side to side, one eye grows','Web search, deep research, Perplexity, Reddit, Maps, weather'],
+Reading:[t=>{const u=t*1.15%3,l=Math.floor(u),x=u%1;return{gx:-24+48*(x<.8?Math.floor(x*5)/3.2*.8:1-ez((x-.8)/.2)),gy:-9+l*11,T:-.5,Tc:.2,hl:.8}},'Eyes step along lines of text','Gmail, documents, files, Notion, web pages, manuals'],
+Writing:[t=>{const u=t*.8%1;return{gx:-18+36*u,gy:22,dx:-10+20*u,rot:S(t*19)*4.5,T:-.42,Tc:.2,hl:.7}},'Looks down and scribbles','Drafting email, todos, documents, sheets, posts'],
+Coding:[t=>{const k=t*3.4,a=k%2<1,p=S(k%1*3.14);return{dy:p*6,qy:1-p*.04,gy:12,L:{sy:a?1-p*.62:1},R:{sy:a?1:1-p*.62},hl:.8}},'Eyes tap like two keys','Running code, GitHub, Linear, Vercel, terminal'],
+Remembering:[t=>{const u=t%2.8;return u<1.7?{...SHUT,rot:S(u*3.7)*8,dy:4}:{sx:1.16,sy:1.16,hl:1.6,dy:-14*S(cl((u-1.7)/.5)*3.14),gy:-6}},'Shuts its eyes, then pops open','Memory, past chats, journal, context'],
+Scheduling:[t=>{const k=t*1.9,s=k%2<1?1:-1,e=ez(k%1/.35)*2-1;return{rot:s*e*17,gx:-s*e*7}},'Ticks like a clock','Calendar, reminders, meetings, Calendly, Zoom'],
+Browsing:[t=>{const u=t*.85%1,e=u<.35?0:(u-.35)/.65;return{gy:e<.5?-250*ez(e*2)*.98:e>0?250*(1-ez((e-.5)*2)):0,snap:1}},'Eyes scroll up and come back round','Browser tasks, opening links, desktop control'],
+Creating:[t=>({hue:t*110,sx:1.1,sy:1.1,hl:1.5,rot:S(t*3)*9,dy:-A(S(t*3))*10}),'Changes colour as it bounces','Images, flowcharts, Figma'],
+Delegating:[t=>{const u=t*.55%1,s=u<.2?ez(u/.2):u<.75?1:1-ez((u-.75)/.2);return{split:s,gx:0,rot:S(t*7)*4*s}},'Splits in two, then joins back up','Subagents, workflows, background work'],
+Sending:[t=>{const u=t*.95%1;if(u<.25){const e=S(u/.25*1.57);return{qx:1+.13*e,qy:1-.17*e,dy:22*e,gy:6}}const e=S((u-.25)/.6*3.14);return u<.85?{dy:-44*e,qx:1-.09*e,qy:1+.1*e,gy:-20*e}:{}},'Crouches and jumps','Sending email, Slack, notifications'],
+Listening:[t=>{const p=.5*A(S(t*5.1))+.5*A(S(t*8.3));return{qx:.93+.09*p,qy:.93+.09*p,sy:1.05+.16*p,sx:1.04,hl:1.2}},'Pulses with your voice','Voice mode, dictation'],
+'Needs you':[t=>{const u=t%2.6,b=u<.6?A(S(u/.6*6.28)):0;return{rot:ez(u/.3)*11-ez((u-2.2)/.3)*11,qx:1.02,qy:1.02,sx:1.1,sy:1.1*(1-.9*b),hl:b>.3?0:1.3}},'Tilts its head and blinks twice','Approvals, connecting an app, questions'],
+Done:[t=>{const u=t%2.2;return u<.6?{rot:360*ez(u/.6),snap:1}:{...HAPPY,dy:-13*A(S((u-.6)*5)),snap:u<.66}},'Spins once, then smiles','Task finished'],
+Stuck:[t=>{const u=t%2.4;return{T:-.5,Ts:.45,Tc:.12,tilt:10,gy:9,dx:u<.6?S(u*42)*9*(1-u/.6):0,dy:5}},'Shakes, then looks sorry','Errors, rate limits, cancelled']};
+const ACTS=Object.keys(ACT);
+const pose=(n,t)=>{const m=ACT[n][0](t);return['L','R'].map(s=>{const o={};for(const k of KEYS)o[k]=(m[s]&&m[s][k])??m[k]??N[k];o.snap=m.snap;return o})};
+let uid=0;
+function eye(p,i,z){const s=i?1:-1,q=i?.92:1,a=42*q*p.sx*z-8,h=Math.max(1,55*q*p.sy*z-8);let d='';for(let j=0;j<48;j++){const t=j/48*6.28319,v0=S(t),u=C(t)*(1-.07*v0),o=u*s,v=Math.min(Math.max(v0,p.T+p.Ts*o+p.Tc*u*u),p.B+p.Bs*o+p.Bc*u*u);d+=(j?'L':'M')+(a*u).toFixed(1)+' '+(h*v).toFixed(1)}
+return `<g transform="translate(${s*55+10+p.gx} ${18+p.gy}) rotate(${-s*p.tilt})"><path d="${d}Z" fill="#06182b" stroke="#06182b" stroke-width="16" stroke-linejoin="round"/>${p.hl>.05?`<circle cx="${a*.28}" cy="${h*Math.max(-.42,p.T+.42)}" r="${13*p.hl*z*z*Math.min(1,p.sy+.2)}" fill="#fff"/>`:''}</g>`}
+// three shapes: ball, soft shadow side, shine
+function ball(P,id,z,hue){const f=hue?` style="filter:hue-rotate(${hue}deg)"`:'';return `<g clip-path="url(#${id})"><g${f}><circle r="150" fill="#1fb0f7"/><path d="M-160-60C-128 62-24 124 150 66V170H-170Z" fill="#0c86d6"/></g><ellipse cx="34" cy="-109" rx="${z>1?42:37}" ry="${z>1?20:17}" fill="#fff" transform="rotate(5 34 -109)"/>${eye(P[0],0,z)}${eye(P[1],1,z)}</g>`}
+function draw(P,z,id){const p=P[0],w=(x,k,r)=>`<g transform="translate(${p.dx+x} ${p.dy}) rotate(${r}) translate(0 150) scale(${p.qx*k} ${p.qy*k}) translate(0 -150)">${ball(P,id,z,p.hue%360)}</g>`,s=p.split;return `<clipPath id="${id}"><circle r="150"/></clipPath>`+(s>.02?w(80*s,1-.47*s,-p.rot):'')+w(-80*s,1-.47*s,p.rot)}
+class Bot{constructor(el,n,px){this.n=n;this.z=px<40?1.16:1;this.id='k'+uid++;this.t0=0;el.insertAdjacentHTML('afterbegin',`<svg width="${px}" height="${px}" viewBox="-160 -160 320 320" role="img" aria-label="${n}"></svg>`);this.s=el.firstElementChild;this.cur=pose(n,0)}
+set(n,t){this.n=n;this.t0=t}
+tick(t){const G=pose(this.n,t-this.t0);this.cur.forEach((p,i)=>KEYS.forEach(k=>{p[k]=(G[i].snap&&(k==='gy'||k==='rot'))?G[i][k]:k==='hue'?G[i][k]:p[k]+(G[i][k]-p[k])*.42}));this.s.innerHTML=draw(this.cur,this.z,this.id)}}
+const $=i=>document.getElementById(i),bots=[];
+$('sz').innerHTML='<div><img src="liked-blue.svg" width="150" height="150" alt="Painted version">Painted, big moments</div>';for(const px of[120,64,32,28,20]){const d=document.createElement('div');d.append(px+'px');$('sz').append(d);bots.push(new Bot(d,'Thinking',px))}
+$('g').innerHTML='';for(const n of ACTS){const c=document.createElement('div');c.className='c';c.innerHTML=`<div><b><span></span>${n}</b><p>${ACT[n][1]}</p><p>${ACT[n][2]}</p></div>`;$('g').append(c);bots.push(new Bot(c.querySelector('b span'),n,20));bots.push(new Bot(c,n,92))}
+const LINES=[['Thinking','GAIA is thinking...'],['Reading','Gmail: Reading your inbox'],['Remembering','Memory: Remembering what you said'],['Searching','Search: Looking up flights'],['Scheduling','Google Calendar: Finding a free slot'],['Writing','Gmail: Drafting a reply'],['Needs you','Waiting for your approval'],['Sending','Gmail: Sending'],['Done','Done']];
+const la=new Bot($('a'),'Thinking',20),lb=new Bot($('b'),'Thinking',28);bots.push(la,lb);let li=-1;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+(function f(t=0){t/=1000;const q=Math.floor(t/2.8)%LINES.length;if(q!==li){li=q;la.set(LINES[q][0],t);lb.set(LINES[q][0],t);$('ta').textContent=$('tb').textContent=LINES[q][1]}const T=calm?.5:t;for(const b of bots)b.tick(calm?b.t0+.5:T);requestAnimationFrame(f)})();
+</script></body></html>

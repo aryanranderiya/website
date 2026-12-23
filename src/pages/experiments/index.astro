@@ -27,7 +27,23 @@ const ordered = experiments.toSorted((a, b) => Number(WIDE.has(a.slug)) - Number
   <div class="grid grid-cols-1 gap-8 sm:grid-cols-2">
     {
       ordered.map((exp, i) =>
-        exp.slug === "briefing" ? (
+        exp.slug === "mascot" ? (
+          <a
+            href={`/experiments/${exp.slug}`}
+            class="group flex h-[455px] cursor-pointer items-center justify-center overflow-hidden rounded-2xl bg-[var(--muted-bg)] animate-fade-in"
+            style={`animation-delay:${0.15 + i * 0.07}s`}
+            aria-label={exp.title}
+          >
+            {/* static preview - the live one loads the whole animation */}
+            <img
+              src="/images/experiments/mascot/still.webp"
+              alt=""
+              width="920"
+              height="1009"
+              class="w-[430px] max-w-none -translate-y-6 transition-transform duration-300 ease-out group-hover:scale-[1.04]"
+            />
+          </a>
+        ) : exp.slug === "briefing" ? (
           <a
             href={`/experiments/${exp.slug}`}
             class="group flex h-[455px] cursor-pointer justify-center overflow-hidden rounded-2xl bg-[var(--muted-bg)] px-10 pt-10 animate-fade-in"

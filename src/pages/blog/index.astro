@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import BlogSearch from '@/components/blog/BlogSearch';
 import PageLayout from '@/layouts/PageLayout.astro';
-import { slugOf } from '@/utils/content';
+import { postImage, slugOf } from '@/utils/content';
 
 const allPosts = await getCollection('blog', ({ data }) => !data.draft);
 const posts = allPosts
@@ -15,6 +15,7 @@ const posts = allPosts
 		tags: p.data.tags,
 		category: p.data.category,
 		featured: p.data.featured ?? false,
+		image: postImage(p),
 	}));
 ---
 

@@ -1,0 +1,92 @@
+
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GAIA mascot studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111;color:#f4f4f5;font:500 14px/1.4 Inter,system-ui,sans-serif}svg{display:block;overflow:visible}
+main{max-width:1280px;margin:auto;padding:20px;display:grid;grid-template-columns:minmax(340px,460px) 1fr;gap:28px;align-items:start}@media(max-width:900px){main{grid-template-columns:1fr}#left{position:static!important}}
+#left{position:sticky;top:20px}#stage{border-radius:28px;padding:44px;transition:background .2s}#stage svg{width:100%}#sizes{display:flex;gap:20px;align-items:center;justify-content:center;border-radius:18px;margin-top:10px;padding:12px;transition:background .2s}
+h2{font-size:15px;font-weight:600;margin:0 0 10px}section{margin-bottom:26px}.row{display:flex;flex-wrap:wrap;gap:8px}
+button,.f{font:inherit;color:inherit;background:#27272a;border:0;border-radius:10px;padding:9px 13px;cursor:pointer}button:hover{background:#333338}button[aria-pressed=true]{background:#f4f4f5;color:#111}button:focus-visible,input:focus-visible{outline:2px solid #1fa6ea;outline-offset:2px}.go{background:#1fa6ea;color:#04121d}.go:hover{background:#49bbf3}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}.t{padding:10px 8px 8px;border-radius:16px;background:#1a1a1a;text-align:center;font-size:13px;position:relative}.t svg{width:100%;margin-bottom:6px;pointer-events:none}.t[aria-pressed=true]{background:#3a3a40;color:#fff}
+.sl{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 24px}.sl label{display:grid;grid-template-columns:92px 1fr;align-items:center;gap:10px;color:#d4d4d8}input[type=range]{width:100%;accent-color:#1fa6ea}input[type=color]{width:34px;height:26px;border:0;padding:0;background:none;cursor:pointer}.f{display:flex;align-items:center;gap:8px}.e{color:#a1a1aa}
+</style></head><body><main><div id="left"><div id="stage"></div><div id="sizes"></div><div class="row" style="margin-top:12px" id="bg"></div><div class="row" style="margin-top:8px"><button class="go" id="save">Save this look</button><button id="svgb">Download SVG</button><button id="pngb">Download PNG</button><button id="rnd">Surprise me</button></div></div>
+<div><section><h2>Version</h2><div class="row" id="sty"></div></section><section><h2>Planets</h2><div class="grid" id="pl"></div></section><section><h2>Emotions</h2><div class="grid" id="em"></div></section>
+<section><h2>Adjust</h2><div class="sl" id="ad"></div><div class="row" style="margin-top:14px"><label class="f">Body<input type="color" id="cb"></label><label class="f">Eyes<input type="color" id="ce"></label><label class="f">Screen<input type="color" id="cs"></label><button id="rst">Reset adjustments</button></div></section>
+<section><h2>Saved looks</h2><div class="grid" id="sv"></div></section></div></main><script>
+const $=i=>document.getElementById(i),n1=v=>v.toFixed(1);let uid=0;
+/* ---------- shapes ---------- */
+const sh=(x,y,a,b,n=2,w=0,s=0)=>{let d='';for(let i=0;i<72;i++){const t=i/72*6.28319,c=Math.cos(t),q=Math.sin(t),k=1+w*(Math.sin(2*t+s)*.6+Math.sin(3*t+s*2)*.4);d+=(i?'L':'M')+n1(x+a*k*Math.sign(c)*Math.abs(c)**(2/n))+' '+n1(y+b*k*Math.sign(q)*Math.abs(q)**(2/n))}return d+'Z'};
+const P=(d,f,o=1)=>`<path d="${d}" fill="${f}"${o<1?` opacity="${o}"`:''}/>`,E=(x,y,a,b,f,o=1,r=0)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" opacity="${o}" transform="rotate(${r} ${x} ${y})"/>`,L=(d,c,w,o=1)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" opacity="${o}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const mix=(a,b,t)=>{const h=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)),A=h(a),B=h(b);return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')};
+// the dip: 0 is Full A, 1 is version 4. Same points, so anything between works
+const D0=[16,-44,52,-44,92,-100,132,-78,172,-52,180,38,150,90,122,130,72,142,18,142,-32,142,-90,134,-120,96,-156,46,-152,-46,-112,-80,-72,-106,-20,-44,16,-44],D1=[14,-22,52,-22,90,-102,136,-86,184,-62,192,44,158,98,126,142,74,154,16,154,-38,154,-98,146,-130,104,-168,48,-164,-54,-120,-88,-76,-114,-24,-22,14,-22];
+const screen=t=>{const p=D0.map((v,i)=>n1(v+(D1[i]-v)*t));return `M${p[0]} ${p[1]}C${p.slice(2).join(' ')}Z`};
+/* ---------- planets: edge, shade, mid, light, glow, rim, rim light, shine ---------- */
+const crater=(x,y,r,c,o=1)=>E(x,y,r,r*.82,c[1],.8*o)+E(x+r*.14,y+r*.22,r*.76,r*.54,c[2],o);
+const band=(y,h,f,o,s=0)=>L(`M-220 ${y+s}C-130 ${y+26+s*.4}-40 ${y+34} 40 ${y+28}S160 ${y+14} 220 ${y-8}`,f,h,o);
+const ring=(front,c1,c2,w,r,y)=>`<g transform="translate(0 ${y}) rotate(${r})">${[[1,w,c1],[.9,w*.45,c2]].map(([k,q,c])=>`<path d="M${-292*k} 0A${292*k} ${58*k} 0 0 ${front?0:1} ${292*k} 0" fill="none" stroke="${c}" stroke-width="${q}"/>`).join('')}</g>`;
+const wavy=(r,w,n)=>{let d='';for(let i=0;i<144;i++){const a=i/144*6.28319,k=r+w*Math.sin(n*a);d+=(i?'L':'M')+n1(Math.cos(a)*k)+' '+n1(Math.sin(a)*k)}return d+'Z'};
+const PL={
+GAIA:{c:['#1684c8','#0b5f9f','#2ba6e6','#5bc4f2','#8bdaf6','#83d6f5','#d3f2fb','#f6fdff'],flat:'#1fa6ea',s:'#071a35',e:['#7fe2ff','#c4f4ff','#29b6ff']},
+Sun:{c:['#f0861a','#d95f10','#ffab24','#ffc63d','#ffe070','#ffd968','#fff0b0','#fffbe6'],flat:'#ffb020',s:'#3a1204',e:['#ffc94a','#fff0b3','#ff8a1f'],k:.88,back:c=>P(wavy(236,9,12),mix(c[2],'#ffffff',.42))+P(wavy(219,7,12),c[2]),in:c=>L('M-196-60C-170-100-140-96-134-126S-90-176-60-168',c[6],10,.55)+L('M-150 128C-110 150-70 142-40 168',c[1],10,.35)},
+Mercury:{c:['#83776e','#5f554f','#a09388','#b9ada1','#cec4b9','#cfc5ba','#ebe4dc','#fffdf9'],flat:'#a39589',s:'#1d1714',e:['#ffcf9e','#fff0de','#ff9d4a'],in:c=>crater(-58,-146,20,c)+crater(-160,-34,24,c)+crater(120,-134,13,c)+crater(-150,86,16,c)+crater(92,168,19,c)+crater(-60,172,14,c)+crater(-112,-112,10,c)},
+Venus:{c:['#d3953f','#b3742b','#e8b862','#f2cd84','#f9e0a8','#fbe6b4','#fff6dc','#fffdf4'],flat:'#ecbb62',s:'#38190a',e:['#ffd98a','#fff4d2','#ff9f3d'],in:c=>band(-178,16,c[6],.6,10)+band(-128,18,c[1],.35,16)+band(-92,12,c[6],.55,18)+band(120,14,c[1],.3,6)+band(148,12,c[6],.6)},
+Earth:{c:['#1478be','#0c5a9c','#2b9fe0','#55bdf0','#85d5f7','#a4e2f7','#dcf5fc','#f7fdff'],flat:'#2598de',s:'#06203a',e:['#9ff0c0','#dcffe8','#35d07f'],in:()=>P('M-206-64C-186-128-128-190-70-196-40-186-54-160-84-150-92-128-122-126-126-100-146-92-150-66-174-58-184-40-204-44-206-64Z','#43ab66')+P('M-190 66C-166 58-146 84-138 112-118 128-106 152-124 172-160 170-196 120-190 66Z','#43ab66')+P('M92-190C130-178 172-138 190-90 176-84 160-104 142-108 120-112 122-134 102-144 82-152 72-190 92-190Z','#62c077')+P('M70 158C96 146 130 154 150 138 170 130 176 150 140 178 100 200 60 190 70 158Z','#62c077')+L('M-50-122C-20-142 20-128 54-146','#ffffff',12,.85)+L('M-40 172C-10 162 20 176 48 166','#ffffff',10,.85)},
+Moon:{c:['#9aa3b5','#737c91','#b6bece','#ccd2df','#e0e5ee','#dfe4ed','#f5f7fb','#ffffff'],flat:'#bcc4d4',s:'#141a2b',e:['#cfdcff','#f3f6ff','#8aa4ff'],in:c=>E(-128,-92,46,30,c[1],.3,-40)+E(8,-150,40,18,c[1],.22,8)+crater(-164,12,19,c)+crater(-132,122,17,c)+crater(110,-140,12,c)+crater(40,174,17,c)+crater(158,92,11,c)},
+Mars:{c:['#c4512d','#98381f','#d96c40','#e88a5b','#f2a67a','#f0a27a','#fbd7bd','#fff6ef'],flat:'#dd6b3f',s:'#2b0b07',e:['#ffb68a','#ffe8d8','#ff6a33'],in:c=>band(-104,11,c[1],.35,14)+band(130,12,c[1],.4)+P('M-104-178C-70-150-44-166-14-154 18-144 48-164 104-178L60-230H-70Z','#fff1e6')+crater(-162,-20,18,c)+crater(-140,100,12,c)+L('M130-116C146-100 152-84 170-72',c[1],8,.6)},
+Jupiter:{c:['#c08a5e','#925634','#d8a677','#e8c197','#f3d9b6','#f1d7b4','#fcf0e0','#fffaf2'],flat:'#dca878',s:'#2c130b',e:['#ffd0a0','#fff1e0','#ff8f45'],in:c=>band(-186,18,c[1],.55,8)+band(-150,14,c[6],.8,12)+band(-112,20,'#a9553a',.6,16)+band(-20,18,'#a9553a',.55,20)+band(110,18,'#a9553a',.55)+band(142,12,c[6],.85)+E(-160,68,28,18,c[6],1,24)+E(-160,68,20,12,'#c9432c',1,24)},
+Saturn:{c:['#c9a35c','#a07a3a','#dcbb77','#ead094','#f4e0b2','#f3e0b6','#fdf6e4','#fffdf6'],flat:'#e3c17c',s:'#2b1d0b',e:['#ffe3a0','#fff8e2','#ffb63d'],k:.8,back:()=>ring(0,'#c7a778','#8c6f45',26,-11,82),front:()=>ring(1,'#ecd6ac','#a98a57',26,-11,82),in:c=>band(-160,14,c[1],.4,10)+band(-122,11,c[6],.8,14)+band(-90,9,c[1],.3,16)},
+Uranus:{c:['#58b9c4','#378f9d','#7bcfd6','#9ce0e3','#c3f0ef','#c0efee','#effcfb','#ffffff'],flat:'#7fd3d9',s:'#062329',e:['#a8fff0','#e5fffa','#2fe0c8'],k:.84,back:()=>ring(0,'#8fc9d2','#6bb0bb',9,22,92),front:()=>ring(1,'#d8f3f5','#9bd3da',9,22,92),in:c=>band(-138,12,c[6],.5,12)},
+Neptune:{c:['#2b50c8','#1b3596','#3f6fe0','#5f92ef','#88b4f8','#86b2f7','#d3e4fe','#f5f9ff'],flat:'#3f6de4',s:'#070f38',e:['#a9c4ff','#e6eeff','#5b7dff'],in:c=>E(-160,58,27,17,'#142a7c',.9,24)+L('M-184 34C-168 28-150 30-138 38',c[6],7,.9)+L('M-70-160C-40-172 0-166 30-176',c[6],9,.8)+L('M96-142C118-134 136-120 150-102',c[6],8,.75)+L('M-30 172C10 180 50 176 84 162',c[6],8,.8)}};
+/* ---------- emotions. lids: -1 top of eye, 1 bottom ---------- */
+const N={sx:1,sy:1,tilt:0,T:-1.2,Ts:0,Tc:0,B:1.2,Bs:0,Bc:0,gx:0,gy:0,rot:0,hl:1,k:''};
+const EM={Neutral:{},Happy:{k:'up'},Excited:{sx:1.12,sy:1.1,hl:1.35},Love:{k:'heart'},Starstruck:{k:'star'},Curious:{L:{sx:.86,sy:.84},R:{sx:1.17,sy:1.15},rot:8,gx:5},Thinking:{gx:14,gy:-16,L:{T:-.4,Tc:.2},rot:-5},Focused:{T:-.38,Tc:.18,B:.72,Bc:-.1},Surprised:{sx:.92,sy:1.2,hl:.75},Sleepy:{T:.02,Ts:.1,Tc:.15,gy:4,rot:4},Asleep:{k:'down',gy:10,rot:6},Sad:{T:-.5,Ts:.42,Tc:.1,tilt:-14,gy:7},Annoyed:{T:-.36,Ts:-.42,Tc:.08},Cheeky:{L:{T:-.25,Ts:-.12,Tc:.2},R:{T:-.95},B:.74,rot:-7,gx:7},Wink:{R:{k:'up'},rot:6},Shy:{gx:-15,gy:14,sx:.88,sy:.84,rot:-7},Confused:{L:{sx:1.1,sy:1.12},R:{sx:.78,sy:.7},rot:-9},Dizzy:{k:'x',rot:9}};
+const T0={size:0,gap:0,ey:0,tilt:0,dip:0,top:0,bot:0,lx:0,ly:0,head:0};
+/* ---------- eyes ---------- */
+function eye(i,S,m,c,flat,glow){const s=i?1:-1,q=i?.93:1,k=(flat?1.2:1.14)*(1+S.a.size/100),a=44*q*k*m.sx,h=59*q*k*m.sy,col=glow?c[2]:flat?mix(c[1],'#ffffff',.35):c[0];
+const tf=`translate(${n1((flat?18:20)+s*((flat?74:69)+S.a.gap)+m.gx+S.a.lx)} ${n1((flat?50:42)+S.a.ey+m.gy+S.a.ly-(s>0?4:0))}) rotate(${s*(8+m.tilt+S.a.tilt)})`;
+const w=44*q*k,line=d=>`<path d="${d}" fill="none" stroke="${glow?c[2]:flat?col:c[1]}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>`;let g='';
+if(m.k==='up')g=line(`M${-w*.82} 16C${-w*.68} ${-w*.82} ${w*.68} ${-w*.82} ${w*.82} 16`);
+else if(m.k==='down')g=line(`M${-w*.82}-4C${-w*.62} ${w*.6} ${w*.62} ${w*.6} ${w*.82}-4`);
+else if(m.k==='x')g=line(`M${-w*.62} ${-w*.62}L${w*.62} ${w*.62}M${w*.62} ${-w*.62}L${-w*.62} ${w*.62}`);
+else if(m.k==='heart'||m.k==='star'){const d=m.k==='heart'?'M0 46C-20 28-50 8-48-18-46-42-14-48 0-22 14-48 46-42 48-18 50 8 20 28 0 46Z':'M0-50C5-22 22-6 48 0 22 6 5 22 0 50-5 22-22 6-48 0-22-6-5-22 0-50Z',z=w/42;g=`<g transform="scale(${z})"><path d="${d}" fill="${col}" stroke="${col}" stroke-width="8" stroke-linejoin="round"/>${glow||flat?'':`<path d="${d}" fill="${c[1]}" transform="translate(3 -4) scale(.72)"/>`}</g>`}
+else{const T=m.T+S.a.top/50,B=m.B-S.a.bot/50,lay=(A,H,x,y,r)=>{let d='';for(let j=0;j<72;j++){const t=j/72*6.28319,v=Math.sin(t),X=x+A*Math.cos(t)*(1-.07*v),u=X/a,o=u*s;let Y=y+H*v;const up=h*(T+m.Ts*o+m.Tc*u*u)+r,lo=Math.max(up+1,h*(B+m.Bs*o+m.Bc*u*u)-r);d+=(j?'L':'M')+n1(X)+' '+n1(Math.min(lo,Math.max(up,Y)))}return d+'Z'};
+g=`<path d="${lay(a-7,h-7,0,0,7)}" fill="${col}" stroke="${col}" stroke-width="14" stroke-linejoin="round"/>`;if(!glow&&!flat)g+=P(lay(a*.8,h*.81,a*.08,-h*.09,11),c[1])+P(lay(a*.42*m.hl,h*.38*m.hl,a*.2,-h*.36,15),'#ffffff')}
+return `<g transform="${tf}">${g}</g>`}
+/* ---------- whole character ---------- */
+const look=(o={})=>({style:'full',planet:'GAIA',emotion:'Neutral',a:{...T0},col:{},surface:true,...o});
+function art(S){const p=PL[S.planet],flat=S.style==='flat',i='m'+uid++,sc=S.col.s||p.s;let c=p.c,fl=p.flat,e=p.e;
+if(S.col.b){const b=S.col.b;fl=b;c=[mix(b,'#0a1030',.18),mix(b,'#0a1030',.42),b,mix(b,'#ffffff',.26),mix(b,'#ffffff',.5),mix(b,'#ffffff',.5),mix(b,'#ffffff',.8),mix(b,'#ffffff',.95)]}
+if(S.col.e)e=[mix(S.col.e,'#ffffff',.25),mix(S.col.e,'#ffffff',.72),S.col.e];
+const M=EM[S.emotion],m=[0,1].map(j=>({...N,...M,...(j?M.R:M.L)})),d=screen((flat?1:0)+S.a.dip/100),k=p.k||1,sf=S.surface;
+const eyes=g=>eye(0,S,m[0],e,flat,g)+eye(1,S,m[1],e,flat,g);
+let body=`<clipPath id="${i}"><circle r="200"/></clipPath><clipPath id="${i}f"><path d="${d}"/></clipPath>`;
+if(flat)body+=`<g clip-path="url(#${i})"><circle r="202" fill="${fl}"/>${sf&&p.in?`<g opacity=".75">${p.in(c)}</g>`:''}</g><path d="${d}" fill="${sc}"/>${eyes()}`;
+else body+=`<filter id="${i}b" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="16"/></filter><g clip-path="url(#${i})"><circle r="203" fill="${c[0]}"/>${P(sh(-192,66,100,132,2,.14,1),c[1])+P(sh(208,56,66,108,2,.14,4),c[1])+P(sh(22,14,154,182,2,.05,2),c[2])+P(sh(34,-24,124,140,2,.06,5),c[3])+P(sh(42,-54,90,92,2,.07,.6),c[4])}${sf&&p.in?p.in(c):''}<path d="M-230 62C-190 108-150 122-104 140-70 152-40 144 2 160 40 172 74 158 112 128 150 100 190 60 230 14V230H-230Z" fill="${c[5]}" ${sf&&p.in?'opacity=".62"':''}/><path d="M-230 118C-176 158-90 172-20 184 40 194 90 172 124 146 160 116 190 90 230 60V230H-230Z" fill="${c[6]}" ${sf&&p.in?'opacity=".7"':''}/></g>
+<path d="${d}" transform="translate(3 9)" fill="${c[5]}"/><path d="${d}" transform="translate(-2 -5)" fill="${c[1]}"/><path d="${d}" fill="${sc}"/><g clip-path="url(#${i}f)"><path d="${d}" transform="translate(20 22) scale(.86)" fill="${mix(sc,e[2],.1)}"/><path d="${d}" transform="translate(28 34) scale(.64)" fill="${mix(sc,e[2],.19)}"/><g filter="url(#${i}b)" opacity=".55">${eyes(1)}</g></g>${eyes()}
+<path d="${sh(0,0,42,20,2.2,.1,1.2)}" transform="translate(24 -138) rotate(4)" fill="${c[7]}"/>${E(-126,-114,13,21,c[5],1,44)}<circle cx="-160" cy="-68" r="8" fill="${c[5]}"/>`;
+return `<g transform="rotate(${m[0].rot+S.a.head}) scale(${k})">${p.back?p.back(c):''}${body}${p.front?p.front(c):''}</g>`}
+const svg=(S,px)=>`<svg xmlns="http://www.w3.org/2000/svg" ${px?`width="${px}" height="${px}"`:''} viewBox="-246 -246 492 492" role="img" aria-label="${S.planet}, ${S.emotion}">${art(S)}</svg>`;
+/* ---------- studio ---------- */
+let S=look(),saved=[],bg='#f8f6ea';try{saved=JSON.parse(localStorage.getItem('gaia-mascot-looks')||'[]')}catch{}
+const copy=o=>JSON.parse(JSON.stringify(o)),tile=(l,o,on,k)=>`<button class="t" data-k="${k}" aria-pressed="${on}">${svg(o)}${l}</button>`;
+const SL=[['size','Eye size',-30,30],['gap','Eye spacing',-14,14],['ey','Eye height',-24,24],['tilt','Eye tilt',-24,24],['dip','Screen dip',-90,130],['top','Upper lid',-10,80],['bot','Lower lid',-10,80],['lx','Look sideways',-26,26],['ly','Look up, down',-26,26],['head','Head tilt',-25,25]];
+$('ad').innerHTML=SL.map(([k,l,a,b])=>`<label>${l}<input type="range" data-k="${k}" min="${a}" max="${b}" value="0"></label>`).join('');
+function top_(){$('stage').innerHTML=svg(S);$('stage').style.background=$('sizes').style.background=bg;$('sizes').innerHTML=[64,40,28,20,16].map(p=>svg(S,p)).join('')}
+function draw(){top_();const p=PL[S.planet];
+$('sty').innerHTML=[['full','Full A'],['flat','Version 4']].map(([k,l])=>`<button data-k="${k}" aria-pressed="${S.style===k}">${l}</button>`).join('')+`<button data-k="surface" aria-pressed="${S.surface}">Planet details</button>`;
+$('pl').innerHTML=Object.keys(PL).map(n=>tile(n,{...S,planet:n,col:{}},S.planet===n,n)).join('');$('em').innerHTML=Object.keys(EM).map(n=>tile(n,{...S,emotion:n},S.emotion===n,n)).join('');
+$('ad').querySelectorAll('input').forEach(i=>i.value=S.a[i.dataset.k]);$('cb').value=S.col.b||p.flat;$('ce').value=S.col.e||p.e[2];$('cs').value=S.col.s||p.s;
+$('bg').innerHTML=[['#f8f6ea','Cream'],['#ffffff','White'],['#1a1a1a','Dark']].map(([k,l])=>`<button data-k="${k}" aria-pressed="${bg===k}">${l}</button>`).join('');shelf()}
+function shelf(){$('sv').innerHTML=saved.length?saved.map((o,i)=>`<div>${tile(o.planet+', '+o.emotion.toLowerCase(),o,false,i)}<button data-x="${i}" style="width:100%;margin-top:4px;padding:5px">Remove</button></div>`).join(''):'<span class="e">Nothing saved yet.</span>'}
+const keep=()=>{try{localStorage.setItem('gaia-mascot-looks',JSON.stringify(saved))}catch{}},on=(id,f)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b)f(b)});
+on('sty',b=>{if(b.dataset.k==='surface')S.surface=!S.surface;else S.style=b.dataset.k;draw()});on('pl',b=>{S.planet=b.dataset.k;S.col={};draw()});on('em',b=>{S.emotion=b.dataset.k;draw()});on('bg',b=>{bg=b.dataset.k;draw()});
+on('sv',b=>{if(b.dataset.x){saved.splice(+b.dataset.x,1);keep();shelf()}else{S=copy(saved[+b.dataset.k]);draw()}});
+$('ad').addEventListener('input',e=>{S.a[e.target.dataset.k]=+e.target.value;top_()});$('ad').addEventListener('change',draw);
+for(const[i,k]of[['cb','b'],['ce','e'],['cs','s']]){$(i).addEventListener('input',e=>{S.col[k]=e.target.value;top_()});$(i).addEventListener('change',draw)}
+$('rst').onclick=()=>{S.a={...T0};S.col={};draw()};$('save').onclick=()=>{saved.unshift(copy(S));keep();shelf()};
+$('rnd').onclick=()=>{const r=a=>a[Math.floor(Math.random()*a.length)];S.planet=r(Object.keys(PL));S.emotion=r(Object.keys(EM));S.col={};draw()};
+const name=x=>`gaia-${S.planet}-${S.emotion}-${S.style==='full'?'full':'v4'}.${x}`.toLowerCase(),dl=(b,n)=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+$('svgb').onclick=()=>dl(new Blob([svg(S,1024)],{type:'image/svg+xml'}),name('svg'));
+const png=()=>new Promise((ok,no)=>{const i=new Image,n=name('png');i.onload=()=>{const c=document.createElement('canvas');c.width=c.height=1024;c.getContext('2d').drawImage(i,0,0,1024,1024);c.toBlob(b=>ok([b,n]))};i.onerror=no;i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg(S,1024))});
+$('pngb').onclick=async()=>dl(...await png());draw();
+</script></body></html>

@@ -24,6 +24,14 @@ export interface Experiment {
 
 export const experiments: Experiment[] = [
 	{
+		slug: 'mascot',
+		title: "GAIA's Mascot",
+		description: 'Every skin, hat and mood of GAIA, live. Click it and it spins.',
+		bio: 'The same Rive animation that runs inside GAIA, with all of its skins, accessories and states to play with.',
+		date: '2026-12-23',
+		wide: true,
+	},
+	{
 		slug: 'briefing',
 		title: 'Configurable Briefing',
 		description: "Every edition of GAIA's daily briefing, restyled and rewritten live.",

@@ -14,12 +14,11 @@ import {
 	WebDesignIcon,
 } from '@icons';
 import type { IconProps } from '@theexperiencecompany/gaia-icons';
-import { AnimatePresence, LazyMotion } from 'motion/react';
-import * as m from 'motion/react-m';
+import { LazyMotion } from 'motion/react';
 import type { ComponentType } from 'react';
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
 import { CheckboxGroup, CheckboxItem } from '@/components/ui/checkbox-group';
+import { HoverPreview, useHoverPreview } from '@/components/ui/hover-preview';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { getTechIconUrl } from '../../utils/techIcons';
 import ProjectCard from './ProjectCard';
@@ -41,15 +40,6 @@ interface Project {
 	coverImage?: string;
 	date?: string;
 }
-
-interface HoveredState {
-	project: Project;
-	index: number;
-	rect: DOMRect;
-}
-
-// Alternating tilt: even rows lean left, odd rows lean right
-const ROTATIONS = [-7, 6] as const;
 
 const TYPE_CHIPS: { value: string; label: string; icon: ComponentType<IconProps> }[] = [
 	{ value: 'web', label: 'Web', icon: WebDesignIcon },
@@ -486,56 +476,6 @@ function ProjectsList({
 	);
 }
 
-// Preview image portal — always mounted so AnimatePresence outlives the
-// exiting child and can run its exit animation. Rendered at body to avoid a
-// filter/transform containing block.
-function HoverPreviewPortal({
-	hovered,
-	rotation,
-	previewTop,
-}: {
-	hovered: HoveredState | null;
-	rotation: number;
-	previewTop: number;
-}) {
-	if (typeof document === 'undefined') return null;
-	return createPortal(
-		<AnimatePresence>
-			{hovered && (hovered.project.coverImage ?? hovered.project.images?.[0]?.src) && (
-				<m.div
-					key={hovered.project.slug}
-					initial={{
-						opacity: 0,
-						scale: 0.84,
-						rotate: rotation > 0 ? rotation + 12 : rotation - 12,
-					}}
-					animate={{ opacity: 1, scale: 1, rotate: rotation }}
-					exit={{ opacity: 0, scale: 0.84 }}
-					transition={{ duration: 0.22, ease: [0.19, 1, 0.22, 1] }}
-					className="pointer-events-none fixed z-[9999] w-[200px] overflow-hidden rounded-xl ring-1 ring-[var(--border)]"
-					style={{
-						left: hovered.rect.right + 24,
-						top: previewTop,
-						y: '-50%',
-					}}
-				>
-					<img
-						src={hovered.project.coverImage ?? hovered.project.images?.[0]?.src}
-						alt={hovered.project.title}
-						className="block aspect-video h-auto w-full object-cover"
-					/>
-					<div className="bg-[var(--background)] px-[10px] pt-[8px] pb-[10px]">
-						<p className="m-0 text-[10px] leading-[1.5] tracking-[-0.01em] text-[var(--text-muted)]">
-							{hovered.project.description}
-						</p>
-					</div>
-				</m.div>
-			)}
-		</AnimatePresence>,
-		document.body
-	);
-}
-
 export default function ProjectsGrid({ projects: rawProjects }: { projects: Project[] }) {
 	const projects = useMemo(() => rawProjects.filter((p) => p.type !== 'other'), [rawProjects]);
 
@@ -544,7 +484,7 @@ export default function ProjectsGrid({ projects: rawProjects }: { projects: Proj
 	// value so keystrokes never block on filtering/sorting.
 	const deferredSearch = useDeferredValue(search);
 	const [searchFocused, setSearchFocused] = useState(false);
-	const [hovered, setHovered] = useState<HoveredState | null>(null);
+	const { hovered, show, hide } = useHoverPreview();
 	const [activeTechFilters, setActiveTechFilters] = useState<string[]>([]);
 	const [activeTypeFilter, setActiveTypeFilter] = useState<string | null>(null);
 	const [tagPopoverOpen, setTagPopoverOpen] = useState(false);
@@ -602,14 +542,12 @@ export default function ProjectsGrid({ projects: rawProjects }: { projects: Proj
 
 	const handleHoverChange = (data: { project: Project; index: number; el: HTMLElement } | null) => {
 		if (!data) {
-			setHovered(null);
+			hide();
 			return;
 		}
-		setHovered({ project: data.project, index: data.index, rect: data.el.getBoundingClientRect() });
+		const { slug, title, description, coverImage, images } = data.project;
+		show({ slug, title, description, image: coverImage ?? images?.[0]?.src }, data.index, data.el);
 	};
-
-	const rotation = hovered ? ROTATIONS[hovered.index % 2] : 0;
-	const previewTop = hovered ? hovered.rect.top + hovered.rect.height / 2 : 0;
 
 	const toggleTechFilter = (tech: string) => {
 		setActiveTechFilters((prev) =>
@@ -688,7 +626,7 @@ export default function ProjectsGrid({ projects: rawProjects }: { projects: Proj
 				/>
 			</div>
 
-			<HoverPreviewPortal hovered={hovered} rotation={rotation} previewTop={previewTop} />
+			<HoverPreview hovered={hovered} />
 		</LazyMotion>
 	);
 }

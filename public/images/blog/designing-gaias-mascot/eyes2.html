@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Eyes, round 2</title>
+<style>body{margin:0;background:#f8f6ea;color:#12324a;font:600 17px Inter,system-ui,sans-serif}main{max-width:1160px;margin:auto;padding:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}figure{margin:0;text-align:center;position:relative}svg{width:100%;display:block}figure .s{position:absolute;right:6px;bottom:0;width:44px}</style></head><body><main id="g"></main><script>
+// ellipse whose sides ease in by k at the bottom; always round
+const eye=(a,h,k)=>{let d='';for(let i=0;i<72;i++){const t=i/72*6.28319,s=Math.sin(t);d+=(i?'L':'M')+(a*Math.cos(t)*(1-k*s)).toFixed(2)+' '+(h*s).toFixed(2)}return d+'Z'};
+// name, half width, half height, small/big ratio, gap from centre, tilt (+ = tops lean in)
+const V=[['1',35,54,.88,45,9],['2',41,58,.88,50,9],['3',46,60,.9,54,12],['4',35,54,.88,45,-9],['5',41,58,.88,50,-9],['6',46,60,.9,54,-12]];
+const svg=(v,c='')=>{const[n,a,h,r,x,t]=v;return `<svg class="${c}" viewBox="-160 -160 320 320" role="img" aria-label="Eyes ${n}"><image href="blue-ball-no-eyes.svg" x="-187.500" y="-187.500" width="375" height="375"/><g transform="translate(20 0)"><g class="look" fill="#06203a"><g transform="translate(${-x} 3) rotate(${t})"><path class="lid" d="${eye(a,h,.09)}"/></g><g transform="translate(${x} -1) rotate(${-t})"><path class="lid" d="${eye(a*r,h*r,.09)}"/></g></g></g></svg>`};
+g.innerHTML=V.map(v=>`<figure>${svg(v)}<div>${v[0]}</div>${svg(v,'s')}</figure>`).join('');
+let tx=0,ty=0,x=0,y=0;addEventListener('pointermove',e=>{tx=(e.clientX/innerWidth-.5)*2;ty=(e.clientY/innerHeight-.5)*2});
+const Lk=[...document.querySelectorAll('.look')],Ld=[...document.querySelectorAll('.lid')];
+(function f(t=0){t/=1000;x+=(tx-x)*.12;y+=(ty-y)*.12;Lk.forEach(n=>n.setAttribute('transform',`translate(${x*13} ${y*13})`));const k=(t+3)%4.3,b=k<.18?Math.max(.07,Math.abs(k/.09-1)):1;Ld.forEach(n=>n.setAttribute('transform',`scale(1 ${b})`));requestAnimationFrame(f)})();
+</script></body></html>

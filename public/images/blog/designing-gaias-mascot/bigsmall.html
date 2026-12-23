@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Big and small eyes</title>
+<style>body{margin:0;background:#f4f5f7;color:#111;font:600 17px Inter,system-ui,sans-serif}main{max-width:1160px;margin:auto;padding:20px}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:36px;align-items:center}figure{margin:0;text-align:center;position:relative}svg{width:100%;display:block}figure .s{position:absolute;right:4px;bottom:0;width:40px}</style></head><body><main><div class="g" id="g"></div><div class="f" id="f"></div></main><script>
+const K='#0a1626';
+// inverted egg: widest above the middle, softly narrower at the bottom
+const egg=(a,h,n)=>`M0 ${-h}C${a*.58} ${-h} ${a} ${-h*.62} ${a} ${-h*.1}C${a} ${h*.5} ${a*n} ${h} 0 ${h}S${-a} ${h*.5} ${-a} ${-h*.1}C${-a} ${-h*.62} ${-a*.58} ${-h} 0 ${-h}Z`;
+// [x,y,halfWidth,halfHeight,taper,tilt] for the big eye, then the small one
+const V=[['A',[-44,0,46,58,.42,3],[52,4,32,41,.42,-3]],['B',[-46,0,54,60,.42,3],[56,8,33,38,.42,-3]],['C',[-44,0,48,70,.42,3],[52,6,34,50,.42,-3]],['D',[-48,0,58,54,.42,2],[60,4,39,37,.42,-2]],['E',[-46,-2,54,66,.3,5],[56,8,36,45,.3,-5]],['F',[-46,-4,62,72,.42,3],[64,16,30,35,.42,-3]]];
+const B=[['M150 0A150 150 0 1 1-150 0 150 150 0 1 1 150 0Z','#1f9bf0',14,-6,0,1]];
+const eyes=(v,b)=>`<g transform="translate(${b[2]} ${b[3]}) rotate(${b[4]}) scale(${b[5]})"><g class="look">${[v[1],v[2]].map(e=>`<g transform="translate(${e[0]} ${e[1]}) rotate(${e[5]})"><path class="lid" d="${egg(e[2],e[3],e[4])}" fill="${K}"/></g>`).join('')}</g></g>`;
+const svg=(v,b,c='')=>`<svg class="${c}" viewBox="-175 -175 350 350" role="img" aria-label="${v[0]}"><path d="${b[0]}" fill="${b[1]}"/>${eyes(v,b)}</svg>`;
+const painted=v=>`<svg viewBox="-175 -175 350 350" role="img" aria-label="Painted blue ball"><image href="blue-ball-no-eyes.svg" x="-187.500" y="-187.500" width="375" height="375"/>${eyes(v,B[0])}</svg>`;
+const best=V[0];
+g.innerHTML=V.map(v=>`<figure>${svg(v,B[0])}<div>${v[0]}</div>${svg(v,B[0],'s')}</figure>`).join('');f.innerHTML=V.map(v=>`<figure>${painted(v)}<div>${v[0]}</div></figure>`).join('');
+let tx=0,ty=0,x=0,y=0;addEventListener('pointermove',e=>{tx=(e.clientX/innerWidth-.5)*2;ty=(e.clientY/innerHeight-.5)*2});
+const Lk=[...document.querySelectorAll('.look')],Ld=[...document.querySelectorAll('.lid')];
+(function a(t=0){t/=1000;x+=(tx-x)*.12;y+=(ty-y)*.12;Lk.forEach(n=>n.setAttribute('transform',`translate(${x*13} ${y*13})`));Ld.forEach((n,i)=>{const k=(t+(i>>1)*.6)%4.3,b=k<.18?Math.max(.07,Math.abs(k/.09-1)):1;n.setAttribute('transform',`scale(1 ${b})`)});requestAnimationFrame(a)})();
+</script></body></html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blue orb</title>
+<style>body{margin:0;min-height:100vh;background:#f6f8f7;display:grid;place-items:center;font:600 17px Inter,system-ui,sans-serif;color:#12324a}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;width:min(1240px,96vw)}figure{margin:0;text-align:center}svg{width:100%;display:block}</style></head><body><main id="m"></main><script>
+const defs=`<defs><clipPath id="c"><circle r="200"/></clipPath>
+<filter id="r" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="3" seed="8"/><feDisplacementMap in="SourceGraphic" scale="26" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="e" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter></defs>`;
+const paint=`<circle r="200" fill="#1187c9"/><g filter="url(#r)"><path d="M-220-60C-170-90-150 0-90 30S-70 130-150 120-230 60-220-60Z" fill="#0b62a3"/><path d="M215-70C160-60 150 20 120 60S170 130 210 80Z" fill="#0d6fb3"/><ellipse cx="25" cy="15" rx="142" ry="178" fill="#2ba9e6"/><ellipse cx="35" cy="-30" rx="112" ry="128" fill="#5cc6f2"/><ellipse cx="42" cy="-52" rx="82" ry="86" fill="#8bdaf6"/><path d="M-150 128C-90 170-40 120 10 142S110 110 160 90C150 190 60 214 0 208S-120 190-150 128Z" fill="#7fd6f5"/><path d="M-95 165C-40 185 30 160 105 140 80 190 20 200-20 196S-75 185-95 165Z" fill="#d3f2fb"/></g>`;
+const clean=`<circle r="200" fill="#0f7fc4"/><ellipse cx="18" cy="-10" rx="172" ry="180" fill="#25a3e4"/><ellipse cx="32" cy="-32" rx="128" ry="132" fill="#5ac5f3"/><path d="M-138 118C-70 176 74 174 146 104 112 206-88 214-138 118Z" fill="#a9e4f8"/>`;
+const shine=`<path d="M-2-162C40-176 96-160 92-138S52-104 22-112-34-150-2-162Z" fill="#f4fcff"/><ellipse cx="-104" cy="-104" rx="19" ry="25" transform="rotate(35 -104 -104)" fill="#a5e2f8"/><circle cx="-134" cy="-60" r="10" fill="#a5e2f8"/><circle cx="118" cy="-104" r="9" fill="#dff6fd"/>`;
+const eyes=(a,b,y)=>`<g class="eyes" fill="#06203a"><ellipse class="i" cx="-42" cy="${y}" rx="${a}" ry="${b}"/><ellipse class="i" cx="112" cy="${y-9}" rx="${a*.84}" ry="${b*.95}"/></g>`;
+const V=[['1',paint,'e',eyes(29,46,2)],['2',clean,'',eyes(29,46,2)],['3',paint,'e',eyes(41,62,6)]];
+m.innerHTML=V.map(([n,b,f,e])=>`<figure><svg viewBox="-240 -240 480 480" role="img" aria-label="Blue orb ${n}">${defs}<g class="o"><g ${f?`filter="url(#${f})"`:''}><g clip-path="url(#c)">${b}</g><g class="s">${shine}</g></g>${e}</g></svg><figcaption>${n}</figcaption></figure>`).join('');
+let tx=0,ty=0,x=0,y=0;addEventListener('pointermove',e=>{tx=(e.clientX/innerWidth-.5)*2;ty=(e.clientY/innerHeight-.5)*2});
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,I=[...document.querySelectorAll('.i')].map(n=>[n,+n.getAttribute('ry')]);
+(function f(t=0){t/=1000;x+=(tx-x)*.1;y+=(ty-y)*.1;const k=t%4.2,b=k<.16?Math.max(.06,Math.abs(k/.08-1)):1;
+document.querySelectorAll('.o').forEach((n,i)=>n.setAttribute('transform',`translate(0 ${calm?0:Math.sin(t*1.5+i)*5})`));
+document.querySelectorAll('.eyes').forEach(n=>n.setAttribute('transform',`translate(${x*24-6} ${y*20})`));document.querySelectorAll('.s').forEach(n=>n.setAttribute('transform',`translate(${x*-5} ${y*-4})`));
+I.forEach(([n,r])=>n.setAttribute('ry',r*b));requestAnimationFrame(f)})();
+</script></body></html>

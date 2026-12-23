@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>One rule, any body</title>
+<style>body{margin:0;background:#f4f5f7;color:#111;font:600 17px Inter,system-ui,sans-serif}main{max-width:1160px;margin:auto;padding:20px}.r{display:grid;grid-template-columns:150px repeat(5,1fr) 40px;align-items:center;gap:10px}.r svg{width:100%}@media(max-width:700px){.r{grid-template-columns:repeat(5,1fr)}.r span{grid-column:1/-1}.r .s{display:none}}</style></head><body><main id="m"></main><script>
+const K='#0a1626',W='#fff';
+// path, colour, face x, y, tilt, top edge point for eyes that poke out
+const B=[['M150 0A150 150 0 1 1-150 0 150 150 0 1 1 150 0Z','#1f9bf0',22,-8,0,22,-128],
+['M-150 40C-165-60-90-120-10-96 50-78 80-130 125-104 175-70 170 60 120 108 60 160-130 150-150 40Z','#ff6a3d',10,14,-8,-40,-84],
+['M-88-70C-88-190 88-190 88-70V70C88 180-88 180-88 70Z','#8b5cf6',6,-52,0,6,-138],
+['M-155 110C-165-60-80-140 0-140S165-60 155 110C152 136-152 136-155 110Z','#12b886',18,6,0,14,-122],
+['M20-165C50-100 150-50 138 45 128 118 70 150 0 150S-138 110-140 35C-140-60-40-80 20-165Z','#ffb200',4,30,6,-62,-62]];
+const e=(x,y,a,b,f)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}"/>`;
+const at=(b,s,k=1)=>`<g transform="translate(${b[2]} ${b[3]}) rotate(${b[4]}) scale(${k})">${s}</g>`;
+const R=[
+['One eye',b=>at(b,e(0,0,50,64,K)+e(16,-24,13,17,W))],
+['Big and small',b=>at(b,e(-26,0,44,56,K)+e(50,8,18,23,K))],
+['Joined eyes',b=>at(b,`<path d="M-42-46C-12-46-10-26 4-26S20-44 46-44C72-44 84-22 84 2S70 44 46 44C20 44 18 24 4 24S-12 48-42 48-84 26-84 0-68-46-42-46Z" fill="${K}"/>`+e(-34,-16,11,14,W)+e(52,-15,10,13,W))],
+['Eyes poke out',b=>`<g transform="translate(${b[5]} ${b[6]}) rotate(${b[4]})">`+e(-38,0,46,46,b[1])+e(44,-4,42,42,b[1])+e(-38,-3,35,35,W)+e(44,-7,31,31,W)+e(-30,-1,18,20,K)+e(50,-5,16,18,K)+'</g>'],
+['Half shut',b=>at(b,`<path d="M-84-8H-4A40 44 0 0 1-84-8ZM12-8H82A35 42 0 0 1 12-8Z" fill="${W}"/><path d="M-60-8H-18A21 26 0 0 1-60-8ZM34-8H72A19 25 0 0 1 34-8Z" fill="${K}"/>`)],
+['One brow',b=>at(b,`<path d="M-72-30C-40-56-14-32 6-34S46-58 78-40" fill="none" stroke="${K}" stroke-width="25" stroke-linecap="round"/>`+e(-34,20,16,20,K)+e(44,18,14,19,K))]];
+m.innerHTML=R.map(([n,f],i)=>{const v=(b,c='')=>`<svg class="${c}" viewBox="-180 -190 360 360" role="img" aria-label="${n}"><path d="${b[0]}" fill="${b[1]}"/>${f(b)}</svg>`;return `<div class="r"><span>${i+1}. ${n}</span>${B.map(b=>v(b)).join('')}${v(B[0],'s')}</div>`}).join('');
+</script></body></html>

@@ -2,6 +2,7 @@
 
 import { LazyMotion } from 'motion/react';
 import * as m from 'motion/react-m';
+import { HoverPreview, useHoverPreview } from '@/components/ui/hover-preview';
 
 const loadFeatures = () => import('@/lib/motion-features').then((mod) => mod.default);
 
@@ -9,7 +10,10 @@ export interface BlogPost {
 	slug: string;
 	title: string;
 	date: string;
+	description: string;
 	featured?: boolean;
+	/** Shown beside the row while it is hovered. */
+	image?: string;
 }
 
 const EASE = [0.19, 1, 0.22, 1] as const;
@@ -29,6 +33,7 @@ export default function BlogList({
 	posts: BlogPost[];
 	animateDelay?: boolean;
 }) {
+	const { hovered, show, hide } = useHoverPreview();
 	if (posts.length === 0) {
 		return <p className="mt-8 text-sm text-[var(--text-muted)]">No posts yet. Check back soon.</p>;
 	}
@@ -50,6 +55,8 @@ export default function BlogList({
 					>
 						<a
 							href={`/${post.slug}`}
+							onMouseEnter={(e) => show(post, i, e.currentTarget)}
+							onMouseLeave={hide}
 							className="dim-list-row group/item -mx-2 flex items-center gap-[14px] border-b border-[var(--border)] px-2 py-[10px] no-underline"
 						>
 							<div className="flex min-w-0 flex-1 items-center gap-2">
@@ -78,6 +85,7 @@ export default function BlogList({
 					</m.div>
 				))}
 			</div>
+			<HoverPreview hovered={hovered} />
 			<style>{`
 				.blog-list > div:last-child .dim-list-row { border-bottom: 0; }
 			`}</style>

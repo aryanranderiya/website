@@ -7,6 +7,7 @@ import '@/components/experiments/gaia-ui/wordmark-font.css';
 import BriefingConfigurator from '@/components/experiments/briefing/BriefingConfigurator';
 import HoloCardIsland from '@/components/experiments/HoloCardIsland';
 import { DEMO_CARD } from '@/components/experiments/holo-card/demo';
+import MascotConfigurator from '@/components/experiments/mascot/MascotConfigurator';
 import StampCarousel from '@/components/experiments/stamps/StampCarousel';
 import BackLink from '@/components/ui/BackLink.astro';
 import Lightbox from '@/components/ui/Lightbox.astro';
@@ -27,7 +28,7 @@ const chatPlatforms = (exp.gaiaUi?.variants.map((v) => v.anchor) ?? []).filter(
 ---
 {/* astro-doctor-ignore-file astro/no-island-in-map -- per-platform demo phones render distinct islands by design */}
 
-<PageLayout title={`${exp.title} - Experiments`} description={exp.description} fullWidth={exp.wide}>
+<PageLayout title={`${exp.title} - Experiments`} description={exp.description} fullWidth={exp.wide} bottomBlur={exp.slug !== "mascot"} ogImage={exp.slug === "mascot" ? "/og/experiments/mascot.jpg" : undefined}>
   <div class:list={[exp.wide && "wide-column"]}>
   <BackLink href="/experiments" label="Back to Experiments" class="mb-8" />
 
@@ -79,6 +80,11 @@ const chatPlatforms = (exp.gaiaUi?.variants.map((v) => v.anchor) ?? []).filter(
   {exp.slug === "stamps" && (
   <div class="mb-10 flex justify-center py-6 animate-fade-in stagger-2">
     <StampCarousel client:only="react" />
+  </div>
+  )}
+  {exp.slug === "mascot" && (
+  <div class="animate-fade-in stagger-2">
+    <MascotConfigurator client:only="react" />
   </div>
   )}
   {exp.slug === "briefing" && (

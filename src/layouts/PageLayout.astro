@@ -13,6 +13,8 @@ interface Props {
 	canonical?: string;
 	noindex?: boolean;
 	fullWidth?: boolean;
+	/** The blur over the bottom edge. Off where something animates nonstop: re-blurring every frame makes Chrome flicker. */
+	bottomBlur?: boolean;
 	articleDate?: Date;
 	articleModified?: Date;
 	section?: string;
@@ -22,6 +24,7 @@ interface Props {
 
 const {
 	fullWidth = false,
+	bottomBlur = true,
 	ogType = 'website',
 	ogImage,
 	articleDate,
@@ -107,10 +110,10 @@ const isHome = Astro.url.pathname === '/';
 		    composited page exactly like the body-level original. During nav the snapshot is
 		    transparent, so it doesn't cover the live sidebar (no sidebar flash). Static, no
 		    persist — it rides the page swap. */}
-		<BlurStack
+		{bottomBlur && <BlurStack
 			id="blur-stack"
 			className="fixed bottom-0 left-0 right-0 h-32 z-10 pointer-events-none"
-		/>
+		/>}
 	</main>
 	<Footer />
 </Layout>

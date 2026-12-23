@@ -1,0 +1,385 @@
+---
+title: "designing gaia's mascot."
+description: "how we designed the new branding and mascot for gaia, with all the original html pages, including the shit ones."
+date: 2026-12-23
+tags: [gaia, design, branding, mascot]
+category: blog
+cover: /images/blog/designing-gaias-mascot/cover.webp
+draft: false
+featured: false
+---
+
+import MascotEmbed from '@/components/experiments/mascot/MascotEmbed';
+
+so [gaia](https://heygaia.io) has a face now.
+
+we've wanted a mascot since we were in university. when notion came out with their agent mascots it was really inspiring, but we were never skilled enough to make one ourselves, and llms weren't good enough for it to be worth the bandwidth.
+
+our idea was a circle with eyes. then grok bot came out and we were too late.
+
+i still wanted one, i just never had enough time to give it. but right now [claude](https://claude.com/claude-code) has 2x usage for a few more weeks, and i had a free reset banked on top of that. that's a crazy amount of usage, so i decided to finally work on this.
+
+before this gaia was a logo. three blue petals in a ring, that was the whole personality. so claude would draw a bunch of options into an html page, open it in my browser, i'd tell it what was shit, and it would go again.
+
+i kept all of those pages. most of them are embedded below exactly as they were, so you can poke at them yourself. on a lot of them the eyes follow your cursor. the quotes are what i actually typed, typos and all.
+
+## i didn't want to copy anyone
+
+everyone already has one of these. meta has muse, xai has grok bot, and there's claude duet and the chatgpt dots. so my first message was basically this:
+
+> i want it to be very memorable yet simple but i dont wanna copy these agents mascots bcz they're already iconic and everyone will know we're copying them.
+
+i also wanted it to be customisable for every user, and i had a vague direction of "some computer screen but something very tasteful". that was the entire brief.
+
+the annoying part was that i really liked the large eyes design, and grok bot already had large eyes.
+
+> fuck man i had the same idea but they executed quicker than us
+
+i had a pinterest board full of characters too. claude asked me which one was closest to the feeling i wanted and my answer was "i genuinely dont know tbh. i like all of them but i want it to be iconic and simple".
+
+## three floating screens
+
+this is the first page i got.
+
+<figure>
+  <div style="position:relative;height:701px;overflow:hidden;border-radius:10px">
+    <iframe src="/images/blog/designing-gaias-mascot/index.html" title="the first three gaia mascot sketches, called bloom, twist and tube" loading="lazy" style="position:absolute;top:0;left:0;width:200%;height:200%;border:0;transform:scale(0.5);transform-origin:0 0"></iframe>
+  </div>
+  <figcaption>page one: bloom, twist and tube. all rejected. <a href="/images/blog/designing-gaias-mascot/index.html" target="_blank" rel="noopener noreferrer">open it full size</a>.</figcaption>
+</figure>
+
+bloom is our logo turned into a body. twist is a screen with the logo petals as eyes. tube is a chunky old monitor. claude's pick was bloom.
+
+i didn't like our logo as the mascot. so i sent it some of the characters from my board instead. nico from studio nimai has rabbit ears. dasai mochi has its helmet. digi, the dignitas one, has its own little bomb shape and really iconic eyes. "this is what makes these amscots, the subtle iconic features". so what's ours?
+
+<figure>
+  <img src="/images/blog/designing-gaias-mascot/inspo-board.webp" alt="a pinterest board with nico from studio nimai, dasai mochi, digi and a sheet of robot faces" />
+  <figcaption>part of my pinterest board.</figcaption>
+</figure>
+
+<figure>
+  <img src="/images/blog/designing-gaias-mascot/inspo-digi.webp" alt="the digi is back page from dignitas, showing how the digi mascot changed and its expressions" />
+  <figcaption>digi, by dignitas.</figcaption>
+</figure>
+
+gaia means earth, so maybe something in that direction. claude suggested a leaf for an ear. nope. then it started pitching me house spirits and "your own tiny living world" and i had to tell it to stop trying to force the branding into everything lol.
+
+## maybe like this but blue?
+
+what got us moving was a picture. i sent it a painting of a glossy teal ball with two dark eyes. no lore, just a ball.
+
+<figure>
+  <img src="/images/blog/designing-gaias-mascot/inspo-teal-ball.webp" alt="a painted glossy teal ball with two dark oval eyes" />
+  <figcaption>the one that started it.</figcaption>
+</figure>
+
+> maybe it can be like this but blue? with the eyes?
+
+<figure>
+  <div style="position:relative;height:225px;overflow:hidden;border-radius:10px">
+    <iframe src="/images/blog/designing-gaias-mascot/orb.html" title="three blue balls with dark eyes, numbered 1 to 3" loading="lazy" style="position:absolute;top:0;left:0;width:200%;height:200%;border:0;transform:scale(0.5);transform-origin:0 0"></iframe>
+  </div>
+  <figcaption>the first blue balls. number 3 is where gaia comes from. <a href="/images/blog/designing-gaias-mascot/orb.html" target="_blank" rel="noopener noreferrer">open it full size</a>.</figcaption>
+</figure>
+
+"3 is best but lines need to be smoother imo". in the same message i asked for every planet, plus the moon and the sun.
+
+<figure>
+  <div style="position:relative;height:525px;overflow:hidden;border-radius:10px">
+    <iframe src="/images/blog/designing-gaias-mascot/planets.html" title="the blue ball with the sun, the moon and eight planets drawn in the same style" loading="lazy" style="position:absolute;top:0;left:0;width:200%;height:200%;border:0;transform:scale(0.5);transform-origin:0 0"></iframe>
+  </div>
+  <figcaption>smoother lines, and the whole solar system. <a href="/images/blog/designing-gaias-mascot/planets.html" target="_blank" rel="noopener noreferrer">open it full size</a>.</figcaption>
+</figure>
+
+these were great but monotonous, the same drawing in different colours. so i asked for elements too, like water and fire. and a very small short cute body. and nicely blurred borders so everything was smooth. these were the references i sent.
+
+<figure>
+  <div style="display:flex;gap:8px;align-items:center">
+    <img src="/images/blog/designing-gaias-mascot/inspo-fire-1.webp" alt="a fire character with big round eyes, a cape and a belt" style="flex:736 1 0;min-width:0;margin:0" />
+    <img src="/images/blog/designing-gaias-mascot/inspo-fire-2.webp" alt="six poses of a small cream and red fire character" style="flex:1000 1 0;min-width:0;margin:0" />
+    <img src="/images/blog/designing-gaias-mascot/inspo-fire-3.webp" alt="six expressions of a glowing orange flame character" style="flex:1000 1 0;min-width:0;margin:0" />
+  </div>
+  <figcaption>inspo for the elements and the little bodies.</figcaption>
+</figure>
+
+and this is what came back.
+
+<figure>
+  <div style="position:relative;height:700px;overflow:hidden;border-radius:10px">
+    <iframe src="/images/blog/designing-gaias-mascot/smooth.html" title="nineteen glossy characters with small bodies, including water, fire, rock and all the planets" loading="lazy" style="position:absolute;top:0;left:0;width:200%;height:200%;border:0;transform:scale(0.5);transform-origin:0 0"></iframe>
+  </div>
+  <figcaption>rejected. 19 characters, all with little bodies. scroll inside it. <a href="/images/blog/designing-gaias-mascot/smooth.html" target="_blank" rel="noopener noreferrer">open it full size</a>.</figcaption>
+</figure>
+
+> yeah its shit now you fucked it its wayyyy uglier than it was before bro its not iconic. back to the drawing board.
+
+## back to the drawing board
+
+the new plan was 12 heads in plain black with just the eyes. if it isn't iconic in black, colour won't save it.
+
+<figure>
+  <div style="position:relative;height:518px;overflow:hidden;border-radius:10px">
+    <iframe src="/images/blog/designing-gaias-mascot/heads.html" title="twelve black head silhouettes with white eyes" loading="lazy" style="position:absolute;top:0;left:0;width:200%;height:200%;border:0;transform:scale(0.5);transform-origin:0 0"></iframe>
+  </div>
+  <figcaption>12 heads, all rejected. the blue one at the bottom was already winning. <a href="/images/blog/designing-gaias-mascot/heads.html" target="_blank" rel="noopener noreferrer">open it full size</a>.</figcaption>
+</figure>
+
+i didn't want any of the silhouettes. but 10 looked a bit like reddit because of the thing on top, and that's the kind of detail i was after. so we tried sticking things on top of the blue ball.
+
+<figure>
+  <div style="position:relative;height:340px;overflow:hidden;border-radius:10px">
+    <iframe src="/images/blog/designing-gaias-mascot/tops.html" title="the blue ball with eight different things on its head, including a cloud, a flag and a palm tree" loading="lazy" style="position:absolute;top:0;left:0;width:200%;height:200%;border:0;transform:scale(0.5);transform-origin:0 0"></iframe>
+  </div>
+  <figcaption>also rejected. it has a palm tree on its head. <a href="/images/blog/designing-gaias-mascot/tops.html" target="_blank" rel="noopener noreferrer">open it full size</a>.</figcaption>
+</figure>
+
+the problem is these are just accessories. anyone could put them on or take them off.
+
+> we need something that the mascots are always about. this is why grok bot is so good
+
+<figure>
+  <img src="/images/blog/designing-gaias-mascot/inspo-grok-bots.webp" alt="a pile of grok bots in different shapes and colours, all with the same two white eyes" />
+  <figcaption>grok bots, by xai.</figcaption>
+</figure>
+
+i sent it this and told it to think from first principles. every body in that picture has a different shape and a different colour, and you still know who it is, because the eyes never change. claude had been designing the part that's meant to change. so the question became: what never changes on ours?
+
+<figure>
+  <div style="position:relative;height:566px;overflow:hidden;border-radius:10px">
+    <iframe src="/images/blog/designing-gaias-mascot/rules.html" title="six rules for a face, each tested on five different body shapes" loading="lazy" style="position:absolute;top:0;left:0;width:200%;height:200%;border:0;transform:scale(0.5);transform-origin:0 0"></iframe>
+  </div>
+  <figcaption>six ideas for the one thing that never changes. <a href="/images/blog/designing-gaias-mascot/rules.html" target="_blank" rel="noopener noreferrer">open it full size</a>.</figcaption>
+</figure>
+
+## the eyes
+
+i went with number 2, big and small, but told it to do it better. larger, wider and slightly narrow towards the bottom.
+
+<figure>
+  <div style="position:relative;height:544px;overflow:hidden;border-radius:10px">
+    <iframe src="/images/blog/designing-gaias-mascot/bigsmall.html" title="six versions of big and small eyes on a blue ball" loading="lazy" style="position:absolute;top:0;left:0;width:200%;height:200%;border:0;transform:scale(0.5);transform-origin:0 0"></iframe>
+  </div>
+  <figcaption>round one. way overdone. c was the closest. <a href="/images/blog/designing-gaias-mascot/bigsmall.html" target="_blank" rel="noopener noreferrer">open it full size</a>.</figcaption>
+</figure>
+
+it overdid it. i meant ever so slightly. the small one was too small, and i wanted both eyes rotated a bit towards each other.
+
+<figure>
+  <div style="position:relative;height:420px;overflow:hidden;border-radius:10px">
+    <iframe src="/images/blog/designing-gaias-mascot/eyes2.html" title="six versions of tilted eyes on the painted blue ball" loading="lazy" style="position:absolute;top:0;left:0;width:200%;height:200%;border:0;transform:scale(0.5);transform-origin:0 0"></iframe>
+  </div>
+  <figcaption>round two. "5 is closest". <a href="/images/blog/designing-gaias-mascot/eyes2.html" target="_blank" rel="noopener noreferrer">open it full size</a>.</figcaption>
+</figure>
+
+there it is. next was making it cuter, and working out how one face could do a lot of different emotions.
+
+<figure>
+  <div style="position:relative;height:860px;overflow:hidden;border-radius:10px">
+    <iframe src="/images/blog/designing-gaias-mascot/emotions.html" title="the blue ball with a glint in its eyes and fifteen emotions" loading="lazy" style="position:absolute;top:0;left:0;width:200%;height:200%;border:0;transform:scale(0.5);transform-origin:0 0"></iframe>
+  </div>
+  <figcaption>click an emotion and the face morphs into it. <a href="/images/blog/designing-gaias-mascot/emotions.html" target="_blank" rel="noopener noreferrer">open it full size</a>.</figcaption>
+</figure>
+
+this one was great. then i asked how we could animate it for thinking and for all the tools gaia uses, and it went straight back to being shit. "it just seems very robotic".
+
+<figure>
+  <div style="position:relative;height:618px;overflow:hidden;border-radius:10px">
+    <iframe src="/images/blog/designing-gaias-mascot/actions.html" title="a simplified ball acting out fifteen different actions on a dark page" loading="lazy" style="position:absolute;top:0;left:0;width:200%;height:200%;border:0;transform:scale(0.5);transform-origin:0 0"></iframe>
+  </div>
+  <figcaption>rejected. the robotic ones. <a href="/images/blog/designing-gaias-mascot/actions.html" target="_blank" rel="noopener noreferrer">open it full size</a>.</figcaption>
+</figure>
+
+## the screen comes back
+
+i still wanted my computer screen. so i asked how we could bring the first idea back into this.
+
+<figure>
+  <div style="position:relative;height:464px;overflow:hidden;border-radius:10px">
+    <iframe src="/images/blog/designing-gaias-mascot/screen.html" title="six attempts at combining the blue ball with a computer screen" loading="lazy" style="position:absolute;top:0;left:0;width:200%;height:200%;border:0;transform:scale(0.5);transform-origin:0 0"></iframe>
+  </div>
+  <figcaption>rejected. six ways to force a ball to be a computer. <a href="/images/blog/designing-gaias-mascot/screen.html" target="_blank" rel="noopener noreferrer">open it full size</a>.</figcaption>
+</figure>
+
+> they're shit and you're trying to force it. ask me instead
+
+so it asked me. what was i actually picturing when i said computer screen? not an old computer. a face on a screen. what should someone feel in the first second? "aww, cute" and "that's cool", both. what bothers you most about these? they look generic.
+
+that sorted it out. keep the painted ball exactly how it is, and put a dark glass screen in it with the eyes glowing on it.
+
+<figure>
+  <div style="position:relative;height:355px;overflow:hidden;border-radius:10px">
+    <iframe src="/images/blog/designing-gaias-mascot/orbscreen.html" title="two versions of the blue ball with a dark glass face and glowing eyes, labelled a and b" loading="lazy" style="position:absolute;top:0;left:0;width:200%;height:200%;border:0;transform:scale(0.5);transform-origin:0 0"></iframe>
+  </div>
+  <figcaption>a and b. <a href="/images/blog/designing-gaias-mascot/orbscreen.html" target="_blank" rel="noopener noreferrer">open it full size</a>.</figcaption>
+</figure>
+
+claude's pick was b, the one with the slanted fringe.
+
+> fuck yes i like the A version
+
+the dip in the top of the screen is the thing that never changes. you can swap the colour, the eyes, the hat, whatever, and it's still gaia.
+
+we tried simplifying it after that, for small sizes. i only kept two, the full painted one and number 4.
+
+<figure>
+  <div style="position:relative;height:499px;overflow:hidden;border-radius:10px">
+    <iframe src="/images/blog/designing-gaias-mascot/versions.html" title="six versions of the final face from fully painted to one flat colour" loading="lazy" style="position:absolute;top:0;left:0;width:200%;height:200%;border:0;transform:scale(0.5);transform-origin:0 0"></iframe>
+  </div>
+  <figcaption>full a and 4 survived. <a href="/images/blog/designing-gaias-mascot/versions.html" target="_blank" rel="noopener noreferrer">open it full size</a>.</figcaption>
+</figure>
+
+## a studio instead of more pages
+
+at this point it was easier to have sliders than to keep describing eyes. so i asked for a simple html studio with the planets and the emotions in it.
+
+<figure>
+  <div style="position:relative;height:560px;overflow:hidden;border-radius:10px">
+    <iframe src="/images/blog/designing-gaias-mascot/studio.html" title="the mascot studio with planets, emotions and sliders for the face" loading="lazy" style="position:absolute;top:0;left:0;width:200%;height:200%;border:0;transform:scale(0.5);transform-origin:0 0"></iframe>
+  </div>
+  <figcaption>the first studio. drag the sliders. <a href="/images/blog/designing-gaias-mascot/studio.html" target="_blank" rel="noopener noreferrer">open it full size</a>.</figcaption>
+</figure>
+
+i wanted the eyes narrower, so that became a slider too. then i messed with it until i liked it, saved the look, and told claude to make that the default. that's the gaia you see now.
+
+## making it move
+
+then we moved into [rive](https://rive.app), which i don't know how to use, so claude did all of it. i asked for a shitton of different states, one for each kind of thing gaia does, and some accessories.
+
+<figure>
+  <img src="/images/blog/designing-gaias-mascot/first-states.webp" alt="a page of 27 gaia states like reading, coding and sending, and 14 accessories like a santa hat and glasses" />
+  <figcaption>the first set of states and accessories.</figcaption>
+</figure>
+
+the first proper animations tried way too hard. the ball was squishing and stretching all over the place.
+
+> dont do the weird blob squishiness ew ew ew it looks fucking disgusting. this isnt something openai or notion would design
+
+> animating it doesnt mean you must force it
+
+so now the ball never squishes. it's a solid ball, and the eyes do most of the acting. when it's thinking it just looks up, holds it, and glances the other way.
+
+<figure>
+  <div style="position:relative;height:450px;overflow:hidden;border-radius:10px">
+    <iframe src="/images/blog/designing-gaias-mascot/animations.html" title="a viewer that plays each gaia animation, with a button for every state" loading="lazy" style="position:absolute;top:0;left:0;width:200%;height:200%;border:0;transform:scale(0.5);transform-origin:0 0"></iframe>
+  </div>
+  <figcaption>the calmer version. click through them. <a href="/images/blog/designing-gaias-mascot/animations.html" target="_blank" rel="noopener noreferrer">open it full size</a>.</figcaption>
+</figure>
+
+i also asked for computer eyes, with pixelated versions of all the emotions. it has a screen for a face, so of course it should have pixel eyes.
+
+when it first followed my cursor only the eyes moved, and it looked flat. i wanted the whole orb to move in 3d space. now it turns like an actual ball, and if you click it fast enough it spins in a random direction. if it's wearing a hat, the hat hops off and lands back on its head.
+
+## the hands
+
+then i looked at the accessories properly. the santa hat was broken and most of the props looked half assed, just floating next to it. so i asked if it could have hands, like how eva from wall-e has hands but without thumbs or fingers.
+
+<figure>
+  <img src="/images/blog/designing-gaias-mascot/hands.webp" alt="gaia with floating hands, holding a letter, a magnifying glass, a laptop and a notepad" />
+  <figcaption>rejected in the end.</figcaption>
+</figure>
+
+we went all in on this. every prop got redrawn so it could be held. then the hands got redone because the gradients were overkill. then they got redone again because the shape felt weird.
+
+> nvm leave the hands remove them completely
+
+we kept the redrawn hats and props tho. and the eyes got a lot more expressions, because it was getting monotonous.
+
+<figure>
+  <img src="/images/blog/designing-gaias-mascot/forty-two-states.webp" alt="gaia reading an email, next to a grid of 42 states" />
+  <figcaption>42 states, no hands.</figcaption>
+</figure>
+
+<figure>
+  <img src="/images/blog/designing-gaias-mascot/moods.webp" alt="twelve gaias in different colours, labelled all good, done, working on it, new email, listening, in the code, sending, needs you, stuck, you said thanks, another newsletter and quiet hours" />
+  <figcaption>you can tell how it is going.</figcaption>
+</figure>
+
+## your gaia
+
+customising was in my very first message, but it only made sense once there was one good gaia underneath. so back when the first accessories came out, before any of the hands stuff, i asked for a customiser with skins on the left and accessories on the right.
+
+<figure>
+  <img src="/images/blog/designing-gaias-mascot/customiser.webp" alt="the customiser with skins like magma, koi pond and moss garden, and funny accessories like a traffic cone, a rubber duck and an octopus" />
+  <figcaption>the customiser, with the redrawn props.</figcaption>
+</figure>
+
+i didn't want it to stop at planets, so there's a koi pond, stained glass, magma, a samurai. then i asked what other funny accessories we could do, and now it can wear a traffic cone, a fried egg, or the cone of shame from the vet. the test i kept using was "is a user actually going to use this". the glow behind the ball didn't make it. neither did a few of the colours, because there were way too many shades of yellowy gold orange.
+
+you can name it too. the page for it is just called your gaia.
+
+this is the real one, the same animation that runs in the app. click it, or pick a theme.
+
+<figure>
+  <MascotEmbed client:visible />
+  <figcaption>every skin, hat and mood is in <a href="/experiments/mascot">the full version</a>.</figcaption>
+</figure>
+
+then the rest of the branding had to catch up with the ball. for the app icon we started with these four.
+
+<figure>
+  <img src="/images/blog/designing-gaias-mascot/app-icon-options.webp" alt="four app icon options called up close, glass, peek and whole" />
+  <figcaption>the first four app icons.</figcaption>
+</figure>
+
+i asked for more, and got 44. the one i liked was the one with its head tilted.
+
+<figure>
+  <img src="/images/blog/designing-gaias-mascot/app-icon-tilt.webp" alt="the tilted app icon, gaia's face zoomed in and tilted to one side" />
+  <figcaption>the winner.</figcaption>
+</figure>
+
+<figure>
+  <img src="/images/blog/designing-gaias-mascot/app-icon-modes.webp" alt="the tilted app icon on four iphones, in light, dark, clear light and clear dark" />
+  <figcaption>the same icon in light, dark and clear.</figcaption>
+</figure>
+
+the same tilt works for the themes. the christmas one has a hat that gets cut off by the edge of the icon, and that's fine, that's part of the design.
+
+the icon can match the gaia you made too.
+
+<figure>
+  <img src="/images/blog/designing-gaias-mascot/app-icon-yours.webp" alt="twelve app icons made from customised gaias, like samurai, koi pond with a monocle and violet with a crown" />
+  <figcaption>your own gaia as the icon.</figcaption>
+</figure>
+
+<figure>
+  <img src="/images/blog/designing-gaias-mascot/app-icon-everyday.webp" alt="sixteen everyday app icon themes, like focus, night owl, gamer, deep sea, cowboy and chef" />
+  <figcaption>and some that aren't for a holiday.</figcaption>
+</figure>
+
+<figure>
+  <img src="/images/blog/designing-gaias-mascot/app-icon-themes.webp" alt="two phone home screens filled with 40 gaia app icons, like christmas, halloween, koi, samurai, astronaut and movie night" />
+  <figcaption>all the themes on a home screen.</figcaption>
+</figure>
+
+there's also a tiny one colour version, just the silhouette of the face, for the sidebar.
+
+<figure>
+  <div style="display:flex;align-items:center;justify-content:center;gap:40px;padding:48px 24px;border-radius:12px;background:var(--muted-bg);color:var(--foreground)">
+    <svg viewBox="0 0 24 24" width="128" height="128" fill="currentColor" role="img" aria-label="gaia as a one colour icon, a round head with the face cut out and two solid eyes">
+      <path fill-rule="evenodd" d="M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22ZM12 9C13.75 9 14.9 6.4 16.7 6.65C19.1 7.4 19.95 10 19.6 12.6C19.15 16.6 16.4 18 12 18C7.6 18 4.85 16.6 4.4 12.6C4.05 10 4.9 7.4 7.3 6.65C9.1 6.4 10.25 9 12 9Z" />
+      <ellipse cx="9.1" cy="12.9" rx="1.85" ry="2.75" transform="rotate(-10 9.1 12.9)" />
+      <ellipse cx="14.9" cy="12.9" rx="1.85" ry="2.75" transform="rotate(10 14.9 12.9)" />
+    </svg>
+    <svg viewBox="0 0 24 24" width="64" height="64" fill="currentColor" aria-hidden="true">
+      <path fill-rule="evenodd" d="M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22ZM12 9C13.75 9 14.9 6.4 16.7 6.65C19.1 7.4 19.95 10 19.6 12.6C19.15 16.6 16.4 18 12 18C7.6 18 4.85 16.6 4.4 12.6C4.05 10 4.9 7.4 7.3 6.65C9.1 6.4 10.25 9 12 9Z" />
+      <ellipse cx="9.1" cy="12.9" rx="1.85" ry="2.75" transform="rotate(-10 9.1 12.9)" />
+      <ellipse cx="14.9" cy="12.9" rx="1.85" ry="2.75" transform="rotate(10 14.9 12.9)" />
+    </svg>
+    <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor" aria-hidden="true">
+      <path fill-rule="evenodd" d="M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22ZM12 9C13.75 9 14.9 6.4 16.7 6.65C19.1 7.4 19.95 10 19.6 12.6C19.15 16.6 16.4 18 12 18C7.6 18 4.85 16.6 4.4 12.6C4.05 10 4.9 7.4 7.3 6.65C9.1 6.4 10.25 9 12 9Z" />
+      <ellipse cx="9.1" cy="12.9" rx="1.85" ry="2.75" transform="rotate(-10 9.1 12.9)" />
+      <ellipse cx="14.9" cy="12.9" rx="1.85" ry="2.75" transform="rotate(10 14.9 12.9)" />
+    </svg>
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+      <path fill-rule="evenodd" d="M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22ZM12 9C13.75 9 14.9 6.4 16.7 6.65C19.1 7.4 19.95 10 19.6 12.6C19.15 16.6 16.4 18 12 18C7.6 18 4.85 16.6 4.4 12.6C4.05 10 4.9 7.4 7.3 6.65C9.1 6.4 10.25 9 12 9Z" />
+      <ellipse cx="9.1" cy="12.9" rx="1.85" ry="2.75" transform="rotate(-10 9.1 12.9)" />
+      <ellipse cx="14.9" cy="12.9" rx="1.85" ry="2.75" transform="rotate(10 14.9 12.9)" />
+    </svg>
+  </div>
+  <figcaption>the last one is the size it is in the sidebar.</figcaption>
+</figure>
+
+so that's the branding. one face, and everyone gets their own version of it.
+
+if you want one, go sign up: [heygaia.io](https://heygaia.io). put a traffic cone on it.

@@ -1203,7 +1203,9 @@ simple-player {
 }
 
 .animate-fade-in {
-	animation: fade-in-blur 0.4s var(--ease-expo) both;
+	/* backwards, not both: holding the last frame keeps a filter on the element for good, which
+	   repaints its whole subtree whenever something inside it moves */
+	animation: fade-in-blur 0.4s var(--ease-expo) backwards;
 }
 
 .animate-fade-in-up {

@@ -17,6 +17,7 @@ interface Post {
 	tags: string[];
 	category?: string;
 	featured?: boolean;
+	image?: string;
 }
 
 export default function BlogSearch({ posts }: { posts: Post[] }) {
