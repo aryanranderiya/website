@@ -22,6 +22,8 @@
 		"gaia:vendor": "bun scripts/fetch-gaia-vendor.mjs",
 		"briefing:vendor": "bun scripts/fetch-briefing-editions.mjs",
 		"briefing:thumbs": "bun scripts/render-briefing-thumbs.mjs",
+		"og:experiments": "bun scripts/render-experiment-og.mjs",
+		"og:site": "bun scripts/render-site-og.mjs",
 		"unused-assets": "node scripts/find-unused-assets.mjs",
 		"validate-media": "node scripts/validate-media.mjs",
 		"image-budget": "node scripts/image-budget.mjs",

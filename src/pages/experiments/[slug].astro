@@ -28,7 +28,7 @@ const chatPlatforms = (exp.gaiaUi?.variants.map((v) => v.anchor) ?? []).filter(
 ---
 {/* astro-doctor-ignore-file astro/no-island-in-map -- per-platform demo phones render distinct islands by design */}
 
-<PageLayout title={`${exp.title} - Experiments`} description={exp.description} fullWidth={exp.wide} bottomBlur={exp.slug !== "mascot"} ogImage={exp.slug === "mascot" ? "/og/experiments/mascot.jpg" : undefined}>
+<PageLayout title={`${exp.title} - Experiments`} description={exp.description} fullWidth={exp.wide} bottomBlur={exp.slug !== "mascot"} ogImage={`/og/experiments/${exp.slug}.jpg`}>
   <div class:list={[exp.wide && "wide-column"]}>
   <BackLink href="/experiments" label="Back to Experiments" class="mb-8" />
 
