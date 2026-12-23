@@ -99,13 +99,15 @@ async function fetchAiPrompt(url: string): Promise<string> {
 	return data.prompt ?? '';
 }
 
-// Loads the engine singleton into React state. One effect, no timers.
-function useChatEngine() {
+// Loads the engine singleton into React state once the chat is opened: the model
+// is 1.7 GB, so nobody downloads it just by visiting a page.
+function useChatEngine(isOpen: boolean) {
 	const [loadProgress, setLoadProgress] = useState('');
 	const [isModelReady, setIsModelReady] = useState(_engineReady);
 	const [loadError, setLoadError] = useState(_engineError);
 
 	useEffect(() => {
+		if (!isOpen) return;
 		// Sync singleton state back into React (handles page re-navigation).
 		if (_engineReady) setIsModelReady(true);
 		if (_engineError) setLoadError(_engineError);
@@ -120,7 +122,7 @@ function useChatEngine() {
 				setLoadProgress('');
 			}
 		);
-	}, []);
+	}, [isOpen]);
 
 	return { isModelReady, loadProgress, loadError };
 }
@@ -128,8 +130,8 @@ function useChatEngine() {
 // Fetches the system prompt through the SWR cache (deduped, race-free) and
 // stores it in the module cache + caller ref. Non-critical: on failure the
 // chat simply runs without the detailed context.
-function useAiPrompt(promptRef: { current: string }) {
-	const shouldFetch = !promptRef.current && !_cachedPrompt;
+function useAiPrompt(promptRef: { current: string }, isOpen: boolean) {
+	const shouldFetch = isOpen && !promptRef.current && !_cachedPrompt;
 	const { data } = useSWR(shouldFetch ? '/api/ai-prompt.json' : null, fetchAiPrompt, {
 		revalidateOnFocus: false,
 		shouldRetryOnError: false,
@@ -624,8 +626,8 @@ export default function AIChat() {
 	// Chat state lives here (always mounted) so closing the panel never
 	// wipes the conversation or the draft input.
 	const promptRef = useRef(_cachedPrompt);
-	const { isModelReady, loadProgress, loadError } = useChatEngine();
-	useAiPrompt(promptRef);
+	const { isModelReady, loadProgress, loadError } = useChatEngine(isOpen);
+	useAiPrompt(promptRef, isOpen);
 	const { messages, isStreaming, isGeneratingFollowUps, sendMessage } = useChatMessages(
 		isModelReady,
 		promptRef
