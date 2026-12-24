@@ -67,6 +67,7 @@ export default function FirstLaunch() {
 						src={`${liveUrl(opening)}&auto`}
 						title={`GAIA's first launch: ${OPENINGS.find((o) => o.id === opening)?.label}`}
 						allow="autoplay"
+						sandbox="allow-scripts allow-same-origin allow-forms"
 						width={SCREEN.width}
 						height={SCREEN.height}
 						className="origin-top-left border-0"
