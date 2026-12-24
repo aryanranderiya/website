@@ -24,6 +24,14 @@ export interface Experiment {
 
 export const experiments: Experiment[] = [
 	{
+		slug: 'first-launch',
+		title: 'First Launch',
+		description: 'Four ways GAIA could say hi the first time you open it on a Mac.',
+		bio: "Prototypes for GAIA's desktop app: the mascot, a few springs, two shaders and a piece of music written to the beats.",
+		date: '2026-12-25',
+		wide: true,
+	},
+	{
 		slug: 'mascot',
 		title: "GAIA's Mascot",
 		description: 'Every skin, hat, mood and action of GAIA, live. Throw it around.',
