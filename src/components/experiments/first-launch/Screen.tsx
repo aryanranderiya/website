@@ -1,13 +1,21 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { type Ref, useEffect, useRef, useState } from 'react';
 import { DESKTOP } from './openings';
 
 /** The screen an opening is played on, in its own pixels. */
 const SCREEN = { width: 1200, height: 675 };
 
 /** An opening, live, scaled down to the width it is given. */
-export function Screen({ src, title }: { src: string; title: string }) {
+export function Screen({
+	src,
+	title,
+	frameRef,
+}: {
+	src: string;
+	title: string;
+	frameRef?: Ref<HTMLIFrameElement>;
+}) {
 	const ref = useRef<HTMLDivElement>(null);
 	const [scale, setScale] = useState(0);
 
@@ -26,6 +34,7 @@ export function Screen({ src, title }: { src: string; title: string }) {
 			<img src={DESKTOP} alt="" className="absolute inset-0 size-full object-cover" />
 			<iframe
 				key={src}
+				ref={frameRef}
 				src={src}
 				title={title}
 				allow="autoplay"
