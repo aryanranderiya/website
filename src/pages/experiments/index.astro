@@ -3,6 +3,7 @@ import { ChatDemoInPhone } from '@/components/experiments/gaia-ui/demos';
 import { FooterGlow } from '@/components/experiments/gaia-ui/footer-glow';
 import '@/components/experiments/gaia-ui/wordmark-font.css';
 import BriefingThumbnail from '@/components/experiments/briefing/BriefingThumbnail';
+import FirstLaunchCard from '@/components/experiments/first-launch/FirstLaunchCard';
 import HoloCardIsland from '@/components/experiments/HoloCardIsland';
 import { DEMO_CARD } from '@/components/experiments/holo-card/demo';
 import MascotCard from '@/components/experiments/mascot/MascotCard';
@@ -11,7 +12,7 @@ import { experiments } from '@/data/experiments';
 import PageLayout from '@/layouts/PageLayout.astro';
 
 // Single-column previews first so they pair up; full-width ones after.
-const WIDE = new Set(['footer-glow']);
+const WIDE = new Set(['first-launch', 'footer-glow']);
 const ordered = experiments.toSorted((a, b) => Number(WIDE.has(a.slug)) - Number(WIDE.has(b.slug)));
 ---
 {/* astro-doctor-ignore-file astro/no-island-in-map -- demo index maps distinct showcase islands by design */}
@@ -77,6 +78,18 @@ const ordered = experiments.toSorted((a, b) => Number(WIDE.has(a.slug)) - Number
                 <div slot="fallback" class="h-[375px] w-[179px] rounded-[2rem] bg-[var(--muted-bg)] animate-pulse" aria-hidden="true" />
               </ChatDemoInPhone>
               </div>
+            </div>
+          </a>
+        ) : exp.slug === "first-launch" ? (
+          <a
+            href={`/experiments/${exp.slug}`}
+            class="group block aspect-video cursor-pointer overflow-hidden rounded-2xl bg-[var(--muted-bg)] animate-fade-in sm:col-span-2"
+            style={`animation-delay:${0.15 + i * 0.07}s`}
+            aria-label={exp.title}
+          >
+            {/* live, silent, and only once it is seen; clicks open the detail */}
+            <div class="pointer-events-none relative size-full transition-transform duration-300 ease-out group-hover:scale-[1.02]">
+              <FirstLaunchCard client:visible />
             </div>
           </a>
         ) : exp.slug === "footer-glow" ? (

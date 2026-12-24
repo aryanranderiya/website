@@ -5,3 +5,7 @@
   Cache-Control: no-transform
 /vendor/briefing-editions/frame.html
   Cache-Control: no-transform
+/vendor/first-launch/frame
+  Cache-Control: no-transform
+/vendor/first-launch/frame.html
+  Cache-Control: no-transform
