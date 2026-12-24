@@ -7,12 +7,9 @@ export const OPENINGS: { id: Opening; label: string }[] = [
 	{ id: 'glass', label: 'Glass' },
 ];
 
-/** The recording of an opening, and the still it starts from. */
-export const clipOf = (opening: Opening) => ({
-	src: `/images/experiments/first-launch/${opening}.mp4`,
-	poster: `/images/experiments/first-launch/${opening}.webp`,
-});
+/** The opening itself, built from GAIA's desktop prototype. It waits for a click unless told to start. */
+export const openingUrl = (opening: Opening, start?: 'auto' | 'auto&mute') =>
+	`/vendor/first-launch/frame.html?embed&opening=${opening}${start ? `&${start}` : ''}`;
 
-/** The real thing, built from GAIA's desktop prototype. */
-export const liveUrl = (opening: Opening) =>
-	`/vendor/first-launch/frame.html?embed&opening=${opening}`;
+/** The desktop it starts from, so there is no flash before the frame has drawn its own. */
+export const DESKTOP = '/vendor/first-launch/mac/swiss_morning.webp';

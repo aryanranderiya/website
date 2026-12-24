@@ -1,6 +1,7 @@
 'use client';
 
 import { lazy, Suspense, useEffect, useState } from 'react';
+import { whenQuiet } from '@/lib/when-quiet';
 import type { MascotActivity } from './activity';
 import { DEFAULT_MASCOT } from './mascot';
 
@@ -19,24 +20,6 @@ const still = (
 		className="pointer-events-none absolute -top-[166px] -left-[95px] w-[428px] max-w-none"
 	/>
 );
-
-/** Run once the page has loaded and the browser has nothing better to do. */
-function whenQuiet(run: () => void): () => void {
-	const stop = new AbortController();
-	const wait = () => {
-		// Safari has no idle callback.
-		if (!('requestIdleCallback' in window)) {
-			const timer = setTimeout(run, 200);
-			stop.signal.addEventListener('abort', () => clearTimeout(timer));
-			return;
-		}
-		const idle = requestIdleCallback(run, { timeout: 2000 });
-		stop.signal.addEventListener('abort', () => cancelIdleCallback(idle));
-	};
-	if (document.readyState === 'complete') wait();
-	else window.addEventListener('load', wait, { once: true, signal: stop.signal });
-	return () => stop.abort();
-}
 
 /** The live mascot on the experiments grid: a picture until the page has loaded, then the animation. */
 export default function MascotCard() {

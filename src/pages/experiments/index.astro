@@ -3,7 +3,7 @@ import { ChatDemoInPhone } from '@/components/experiments/gaia-ui/demos';
 import { FooterGlow } from '@/components/experiments/gaia-ui/footer-glow';
 import '@/components/experiments/gaia-ui/wordmark-font.css';
 import BriefingThumbnail from '@/components/experiments/briefing/BriefingThumbnail';
-import { Clip } from '@/components/experiments/first-launch/Clip';
+import FirstLaunchCard from '@/components/experiments/first-launch/FirstLaunchCard';
 import HoloCardIsland from '@/components/experiments/HoloCardIsland';
 import { DEMO_CARD } from '@/components/experiments/holo-card/demo';
 import MascotCard from '@/components/experiments/mascot/MascotCard';
@@ -87,9 +87,9 @@ const ordered = experiments.toSorted((a, b) => Number(WIDE.has(a.slug)) - Number
             style={`animation-delay:${0.15 + i * 0.07}s`}
             aria-label={exp.title}
           >
-            {/* the recording - the live one is a click away on the detail page */}
-            <div class="pointer-events-none size-full transition-transform duration-300 ease-out group-hover:scale-[1.02]">
-              <Clip opening="line" client:visible />
+            {/* live, silent, and only once it is seen; clicks open the detail */}
+            <div class="pointer-events-none relative size-full transition-transform duration-300 ease-out group-hover:scale-[1.02]">
+              <FirstLaunchCard client:visible />
             </div>
           </a>
         ) : exp.slug === "footer-glow" ? (
