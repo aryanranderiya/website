@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { HugeiconsIcon, ReloadIcon } from '@icons';
+import { useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
 import { OPENINGS, type Opening, openingUrl } from './openings';
 import { Screen } from './Screen';
@@ -10,6 +11,7 @@ export default function FirstLaunch() {
 	const [opening, setOpening] = useState<Opening>('line');
 	// The first one waits for a click on its desktop, so it may be heard. Picking another is that click.
 	const [hasPicked, setHasPicked] = useState(false);
+	const frameRef = useRef<HTMLIFrameElement>(null);
 	const label = OPENINGS.find((o) => o.id === opening)?.label;
 
 	return (
@@ -50,12 +52,23 @@ export default function FirstLaunch() {
 				<Screen
 					src={openingUrl(opening, hasPicked ? 'auto' : undefined)}
 					title={`GAIA's first launch: ${label}`}
+					frameRef={frameRef}
 				/>
 			</div>
-			<p className="text-[13px] text-[var(--text-ghost)]">
-				It plays with sound. Nothing here signs you in, and nothing you type leaves the page. Poke
-				GAIA once it lands.
-			</p>
+			<div className="flex flex-wrap items-center gap-x-4 gap-y-3">
+				<button
+					type="button"
+					onClick={() => frameRef.current?.contentWindow?.postMessage('restart', location.origin)}
+					className="flex h-9 shrink-0 cursor-pointer items-center gap-2 rounded-full bg-[var(--muted-bg-strong)] px-4 text-[13px] font-medium text-[var(--foreground)] transition-colors hover:opacity-70 active:scale-[.97]"
+				>
+					<HugeiconsIcon icon={ReloadIcon} size={14} color="currentColor" />
+					Restart
+				</button>
+				<p className="text-[13px] text-[var(--text-ghost)]">
+					It plays with sound. Nothing here signs you in, and nothing you type leaves the page. Poke
+					GAIA once it lands.
+				</p>
+			</div>
 		</div>
 	);
 }
